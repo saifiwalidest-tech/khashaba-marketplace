@@ -36,6 +36,8 @@ export default function WasteMarketplacePage({ setActiveTab }) {
   const [newCommune, setNewCommune] = useState('بسكرة');
   const [isQuarantine, setIsQuarantine] = useState(false);
   const [newCleanliness, setNewCleanliness] = useState('نظيفة ومفروزة خالية من الشوائب');
+  const [rawSmartText, setRawSmartText] = useState('');
+  const [extractingSpecs, setExtractingSpecs] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const fetchListings = () => {
@@ -69,6 +71,35 @@ export default function WasteMarketplacePage({ setActiveTab }) {
   const handleSearch = (e) => {
     e.preventDefault();
     fetchListings();
+  };
+
+  const handleSmartExtract = async () => {
+    if (!rawSmartText.trim()) return;
+    setExtractingSpecs(true);
+    try {
+      const res = await fetch('/api/ai/extract-waste-specs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rawText: rawSmartText })
+      });
+      const data = await res.json();
+      if (data.success && data.extracted) {
+        const ex = data.extracted;
+        setNewTitle(ex.title || rawSmartText.slice(0, 60));
+        setNewCategory(ex.categoryId);
+        setNewQty(String(ex.quantityKg));
+        setNewMoisture(String(ex.moisturePercent));
+        setNewWilaya(ex.wilaya);
+        setIsQuarantine(Boolean(ex.isQuarantineTreated));
+        if (ex.quarantineWarning) {
+          alert(ex.quarantineWarning);
+        }
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setExtractingSpecs(false);
+    }
   };
 
   const handleCreateListing = async (e) => {
@@ -423,6 +454,32 @@ export default function WasteMarketplacePage({ setActiveTab }) {
               <button onClick={() => setIsAddModalOpen(false)}>
                 <X className="w-5 h-5" />
               </button>
+            </div>
+
+            <div className="p-3 bg-[#F5F1E8] dark:bg-[#173F35]/40 rounded-2xl border border-[#BA824A]/30 space-y-2">
+              <div className="flex items-center justify-between font-bold text-[#173F35] dark:text-[#68B087]">
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#BA824A]" />
+                  <span>التعبئة الذكية من النص الحر (AI Schema Extractor)</span>
+                </span>
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={rawSmartText}
+                  onChange={(e) => setRawSmartText(e.target.value)}
+                  placeholder="مثال: لدي 3.5 طن نشارة صنوبر نظيفة في بسكرة برطوبة 11%"
+                  className="flex-1 p-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#252D2A] text-[11px]"
+                />
+                <button
+                  type="button"
+                  onClick={handleSmartExtract}
+                  disabled={extractingSpecs || !rawSmartText.trim()}
+                  className="px-3 py-2 bg-[#BA824A] hover:bg-[#D8A472] text-[#173F35] rounded-xl font-black text-[11px] disabled:opacity-50"
+                >
+                  {extractingSpecs ? 'جاري التحليل...' : 'استخلاص ذكي'}
+                </button>
+              </div>
             </div>
 
             <form onSubmit={handleCreateListing} className="space-y-3">

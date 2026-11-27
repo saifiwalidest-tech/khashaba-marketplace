@@ -20,6 +20,8 @@ export default function CommunityHubPage() {
   const [selectedConvo, setSelectedConvo] = useState(null);
   const [messages, setMessages] = useState([]);
   const [replyText, setReplyText] = useState('');
+  const [verifyingId, setVerifyingId] = useState(null);
+  const [verifyResults, setVerifyResults] = useState({});
 
   useEffect(() => {
     fetch('/api/community/official-resources')
@@ -81,6 +83,27 @@ export default function CommunityHubPage() {
       loadConversations();
     }
   }, [activeTabSub, isAuthenticated]);
+
+  const handleVerifyResource = async (e, resItem) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setVerifyingId(resItem.id);
+    try {
+      const response = await fetch('/api/community/official-resources/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: resItem.url })
+      });
+      const data = await response.json();
+      if (data.success) {
+        setVerifyResults(prev => ({ ...prev, [resItem.id]: data.verification }));
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setVerifyingId(null);
+    }
+  };
 
   const handleSendMessage = async (e) => {
     e.preventDefault();
@@ -197,9 +220,33 @@ export default function CommunityHubPage() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-gray-100 dark:border-gray-800 text-[11px] text-[#BA824A] font-bold flex items-center gap-1">
-                  <span>زيارة البوابة الرسمية</span>
-                  <ExternalLink className="w-3 h-3" />
+                <div className="pt-3 border-t border-gray-100 dark:border-gray-800 space-y-2">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-[#BA824A] font-bold flex items-center gap-1">
+                      <span>زيارة البوابة الرسمية</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => handleVerifyResource(e, res)}
+                      disabled={verifyingId === res.id}
+                      className="px-2.5 py-1 rounded-lg bg-[#173F35]/10 hover:bg-[#173F35] hover:text-white dark:bg-[#4C956C]/20 dark:text-[#68B087] font-bold text-[10px] transition-colors"
+                    >
+                      {verifyingId === res.id ? 'جاري الفحص...' : 'فحص حي للرابط'}
+                    </button>
+                  </div>
+
+                  {verifyResults[res.id] && (
+                    <div className={`p-2 rounded-lg text-[10px] font-mono ${
+                      verifyResults[res.id].reachable
+                        ? 'bg-green-50 text-green-800 dark:bg-green-950/30 dark:text-green-300'
+                        : 'bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300'
+                    }`}>
+                      {verifyResults[res.id].reachable
+                        ? `✓ متصل (HTTP ${verifyResults[res.id].statusCode} • ${verifyResults[res.id].latencyMs}ms)`
+                        : `⚠ ${verifyResults[res.id].error || 'تعذر الوصول'}`}
+                    </div>
+                  )}
                 </div>
               </a>
             ))}

@@ -1,6 +1,7 @@
 import express from 'express';
 import db from '../db/db.js';
 import { authenticate } from '../middleware/auth.js';
+import { scrapeUrl } from '../services/webIntelligence.js';
 
 const router = express.Router();
 
@@ -14,6 +15,33 @@ router.get('/articles', (req, res) => {
 router.get('/official-resources', (req, res) => {
   const resources = db.find('officialResources');
   res.json({ success: true, count: resources.length, resources });
+});
+
+// LIVE VERIFY AN OFFICIAL RESOURCE URL (Checks status, latency & extracts clean summary)
+router.post('/official-resources/verify', async (req, res) => {
+  const { url } = req.body;
+  if (!url) {
+    return res.status(400).json({ success: false, message: 'الرابط مطلوب للتحقق' });
+  }
+
+  try {
+    const result = await scrapeUrl(url, 'الجزائر النفايات التجارة الدفع المعايير');
+    res.json({
+      success: true,
+      verification: {
+        url,
+        reachable: result.reachable,
+        statusCode: result.statusCode,
+        latencyMs: result.latencyMs,
+        extractedTitle: result.metadata?.title || null,
+        extractedSummary: result.fitMarkdown ? result.fitMarkdown.slice(0, 320) : null,
+        checkedAt: new Date().toISOString(),
+        error: result.error || null
+      }
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
 });
 
 // GET CONVERSATIONS FOR CURRENT USER
