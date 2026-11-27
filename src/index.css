@@ -77,6 +77,22 @@ html {
   scroll-behavior: smooth;
 }
 
+/* UI/UX Pro Max: Accessible Keyboard Focus Rings */
+:focus-visible {
+  outline: 2px solid #BA824A;
+  outline-offset: 2px;
+}
+
+/* UI/UX Pro Max: Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

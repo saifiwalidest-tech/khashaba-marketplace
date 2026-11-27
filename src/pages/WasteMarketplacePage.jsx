@@ -5,10 +5,12 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
+import { useToast } from '../context/ToastContext';
 
 export default function WasteMarketplacePage({ setActiveTab }) {
   const { user, isAuthenticated } = useAuth();
   const { t } = useLang();
+  const { showToast } = useToast();
 
   const [listings, setListings] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -92,7 +94,9 @@ export default function WasteMarketplacePage({ setActiveTab }) {
         setNewWilaya(ex.wilaya);
         setIsQuarantine(Boolean(ex.isQuarantineTreated));
         if (ex.quarantineWarning) {
-          alert(ex.quarantineWarning);
+          showToast(ex.quarantineWarning, 'warning', 7000);
+        } else {
+          showToast('تم استخلاص المواصفات وتعبئة الحقول بنجاح', 'success');
         }
       }
     } catch (err) {
@@ -105,7 +109,7 @@ export default function WasteMarketplacePage({ setActiveTab }) {
   const handleCreateListing = async (e) => {
     e.preventDefault();
     if (!isAuthenticated) {
-      alert('يرجى تسجيل الدخول أولاً لنشر عروض المخلفات');
+      showToast('يرجى تسجيل الدخول أولاً لنشر عروض المخلفات', 'warning');
       setActiveTab('auth');
       return;
     }
@@ -133,15 +137,15 @@ export default function WasteMarketplacePage({ setActiveTab }) {
       });
       const data = await res.json();
       if (data.success) {
-        alert(data.message);
+        showToast(data.message, 'success');
         setIsAddModalOpen(false);
         fetchListings();
       } else {
-        alert(data.message || 'حدث خطأ');
+        showToast(data.message || 'حدث خطأ', 'error');
       }
     } catch (err) {
       console.error(err);
-      alert('تعذر الاتصال بالخادم');
+      showToast('تعذر الاتصال بالخادم', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -313,7 +317,7 @@ export default function WasteMarketplacePage({ setActiveTab }) {
               <div>
                 {/* Photo & Badge */}
                 <div className="relative h-48 bg-gray-100 dark:bg-gray-800 overflow-hidden">
-                  <img src={item.photos[0]} alt={item.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <img src={item.photos[0]} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                   
                   <div className="absolute top-3 right-3 flex flex-col gap-1 items-end">
                     <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#173F35]/85 text-white backdrop-blur-xs">

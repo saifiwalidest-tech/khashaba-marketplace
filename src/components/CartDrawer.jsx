@@ -3,11 +3,13 @@ import { X, Trash2, CreditCard, CheckCircle2, ShieldCheck, AlertCircle, Shopping
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
+import { useToast } from '../context/ToastContext';
 
 export default function CartDrawer({ setActiveTab }) {
   const { cartItems, totalItemsCount, subtotal, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, clearCart } = useCart();
   const { user, isAuthenticated } = useAuth();
   const { t, isRtl } = useLang();
+  const { showToast } = useToast();
 
   const [checkoutStep, setCheckoutStep] = useState('cart'); // 'cart', 'checkout', 'success'
   const [shippingWilaya, setShippingWilaya] = useState('07 - بسكرة');
@@ -28,7 +30,7 @@ export default function CartDrawer({ setActiveTab }) {
   const handleCheckout = async (e) => {
     e.preventDefault();
     if (!isAuthenticated) {
-      alert('يرجى تسجيل الدخول أولاً لإتمام الطلب');
+      showToast('يرجى تسجيل الدخول أولاً لإتمام الطلب', 'warning');
       setIsCartOpen(false);
       setActiveTab('auth');
       return;
@@ -55,7 +57,7 @@ export default function CartDrawer({ setActiveTab }) {
       });
       const data = await res.json();
       if (!data.success) {
-        alert(data.message || 'خطأ في إنشاء الطلب');
+        showToast(data.message || 'خطأ في إنشاء الطلب', 'error');
         setLoading(false);
         return;
       }

@@ -92,7 +92,7 @@ export default function InteractiveMap({ onSelectPoint }) {
       maxZoom: 18,
     }).addTo(map);
 
-    // Custom Icon helper
+    // Custom Icon helper (Crisp inline SVG icons — UI/UX Pro Max standard)
     const getPinColor = (cat) => {
       switch (cat) {
         case 'factory': return '#173F35'; // Dark forest
@@ -103,17 +103,24 @@ export default function InteractiveMap({ onSelectPoint }) {
       }
     };
 
+    const getPinSvg = (cat) => {
+      if (cat === 'factory') return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>';
+      if (cat === 'supplier') return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>';
+      if (cat === 'logistics') return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+    };
+
     points.forEach(pt => {
       const pinColor = getPinColor(pt.category);
       const customIcon = L.divIcon({
         className: 'custom-map-marker',
         html: `
-          <div style="background-color: ${pinColor}; width: 26px; height: 26px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: bold;">
-            ${pt.category === 'factory' ? '🏭' : (pt.category === 'supplier' ? '🪵' : (pt.category === 'logistics' ? '🚛' : '📍'))}
+          <div style="background-color: ${pinColor}; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+            ${getPinSvg(pt.category)}
           </div>
         `,
-        iconSize: [26, 26],
-        iconAnchor: [13, 13]
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
       });
 
       const marker = L.marker([pt.lat, pt.lng], { icon: customIcon }).addTo(map);

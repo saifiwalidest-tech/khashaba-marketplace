@@ -140,7 +140,7 @@ export default function ProductsMarketplacePage({ setActiveTab }) {
               <div>
                 {/* Image */}
                 <div className="relative h-52 bg-gray-100 dark:bg-gray-800 overflow-hidden cursor-pointer" onClick={() => setDetailProduct(p)}>
-                  <img src={p.images[0]} alt={p.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <img src={p.images[0]} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                   
                   <div className="absolute top-3 right-3 bg-[#4C956C] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">
                     {p.recycledWoodPercent}% مواد مسترجعة
@@ -194,7 +194,8 @@ export default function ProductsMarketplacePage({ setActiveTab }) {
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setDetailProduct(p)}
-                    className="p-2 border border-gray-300 dark:border-gray-700 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
+                    aria-label="عرض المواصفات التقنية للمنتج"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-gray-300 dark:border-gray-700 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
                     title="المواصفات التقنية"
                   >
                     <FileText className="w-4 h-4 text-gray-600 dark:text-gray-300" />

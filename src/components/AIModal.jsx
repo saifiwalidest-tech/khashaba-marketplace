@@ -102,7 +102,8 @@ export default function AIModal({ isOpen, setIsOpen }) {
 
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1 rounded-lg text-white/80 hover:text-white hover:bg-white/10"
+              aria-label="إغلاق نافذة المساعد الذكي"
+              className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -171,8 +172,9 @@ export default function AIModal({ isOpen, setIsOpen }) {
               />
               <button
                 type="submit"
+                aria-label="إرسال الرسالة"
                 disabled={loading || !inputText.trim()}
-                className="p-2 bg-[#173F35] hover:bg-[#4C956C] text-white rounded-xl disabled:opacity-40 transition-colors"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center bg-[#173F35] hover:bg-[#4C956C] text-white rounded-xl disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
               </button>

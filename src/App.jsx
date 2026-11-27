@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { LangProvider } from './context/LangContext';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { ToastProvider } from './context/ToastContext';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -10,20 +11,30 @@ import CartDrawer from './components/CartDrawer';
 import AIModal from './components/AIModal';
 import { ScrollProgress } from './components/magicui/ScrollProgress';
 
-import HomePage from './pages/HomePage';
-import WasteMarketplacePage from './pages/WasteMarketplacePage';
-import ProductsMarketplacePage from './pages/ProductsMarketplacePage';
-import ConfiguratorPage from './pages/ConfiguratorPage';
-import LogisticsPage from './pages/LogisticsPage';
-import ProductionERPPage from './pages/ProductionERPPage';
-import OrderTrackingPage from './pages/OrderTrackingPage';
-import ImpactCertificatesPage from './pages/ImpactCertificatesPage';
-import B2BRfqPage from './pages/B2BRfqPage';
-import GreenRewardsPage from './pages/GreenRewardsPage';
-import CommunityHubPage from './pages/CommunityHubPage';
-import LegalPages from './pages/LegalPages';
-import DashboardRouter from './pages/DashboardRouter';
-import AuthPages from './pages/AuthPages';
+// Code-split pages for fast initial load & Core Web Vitals (UI/UX Pro Max Performance)
+const HomePage = lazy(() => import('./pages/HomePage'));
+const WasteMarketplacePage = lazy(() => import('./pages/WasteMarketplacePage'));
+const ProductsMarketplacePage = lazy(() => import('./pages/ProductsMarketplacePage'));
+const ConfiguratorPage = lazy(() => import('./pages/ConfiguratorPage'));
+const LogisticsPage = lazy(() => import('./pages/LogisticsPage'));
+const ProductionERPPage = lazy(() => import('./pages/ProductionERPPage'));
+const OrderTrackingPage = lazy(() => import('./pages/OrderTrackingPage'));
+const ImpactCertificatesPage = lazy(() => import('./pages/ImpactCertificatesPage'));
+const B2BRfqPage = lazy(() => import('./pages/B2BRfqPage'));
+const GreenRewardsPage = lazy(() => import('./pages/GreenRewardsPage'));
+const CommunityHubPage = lazy(() => import('./pages/CommunityHubPage'));
+const LegalPages = lazy(() => import('./pages/LegalPages'));
+const DashboardRouter = lazy(() => import('./pages/DashboardRouter'));
+const AuthPages = lazy(() => import('./pages/AuthPages'));
+
+function PageLoader() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-24 flex flex-col items-center justify-center gap-3 text-sm text-[#173F35] dark:text-[#68B087]">
+      <div className="w-10 h-10 rounded-full border-4 border-[#BA824A]/30 border-t-[#4C956C] animate-spin" />
+      <span className="font-bold">جاري تحميل القسم...</span>
+    </div>
+  );
+}
 
 function MainApp() {
   const [activeTab, setActiveTab] = useState('home');
@@ -70,7 +81,9 @@ function MainApp() {
       <div>
         <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="animate-in fade-in duration-150">
-          {renderContent()}
+          <Suspense fallback={<PageLoader />}>
+            {renderContent()}
+          </Suspense>
         </main>
       </div>
 
@@ -87,7 +100,9 @@ export default function App() {
       <LangProvider>
         <AuthProvider>
           <CartProvider>
-            <MainApp />
+            <ToastProvider>
+              <MainApp />
+            </ToastProvider>
           </CartProvider>
         </AuthProvider>
       </LangProvider>

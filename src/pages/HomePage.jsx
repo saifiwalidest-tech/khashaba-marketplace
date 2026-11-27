@@ -511,7 +511,7 @@ export default function HomePage({ setActiveTab }) {
               <MagicCard className="shadow-md h-full">
                 <div className="flex flex-col justify-between h-full">
                   <div>
-                    <img src={p.images[0]} alt={p.title} className="w-full h-48 object-cover" />
+                    <img src={p.images[0]} alt={p.title} loading="lazy" decoding="async" className="w-full h-48 object-cover" />
                     <div className="p-5 space-y-3">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-[#4C956C] bg-green-50 dark:bg-green-950/30 px-2 py-0.5 rounded-full">
