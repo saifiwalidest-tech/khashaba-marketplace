@@ -119,4 +119,49 @@ router.get('/verified-partners', (req, res) => {
   res.json({ success: true, partners: verifiedUsers });
 });
 
+// DIRECT ONE-CLICK ACTOR CONNECTION (Link buyer/manufacturer with supplier/seller)
+router.post('/quick-connect', authenticate, (req, res) => {
+  const { targetUserId, subject, initialMessage } = req.body;
+  const user = req.user;
+
+  if (!targetUserId || !initialMessage) {
+    return res.status(400).json({ success: false, message: 'يرجى تحديد الطرف المستهدف ورسالة التواصل' });
+  }
+
+  const targetUser = db.findById('users', targetUserId);
+  if (!targetUser) {
+    return res.status(404).json({ success: false, message: 'الحساب المستهدف غير موجود' });
+  }
+
+  let convo = db.findOne('conversations', c =>
+    c.participantIds && c.participantIds.includes(user.id) && c.participantIds.includes(targetUserId)
+  );
+
+  if (!convo) {
+    convo = db.insert('conversations', {
+      participantIds: [user.id, targetUserId],
+      participantNames: [user.organizationName || user.name, targetUser.organizationName || targetUser.name],
+      subject: subject || 'ربط وتواصل مباشر حول صفقة خشب/مخلفات',
+      lastMessage: initialMessage,
+      lastMessageAt: new Date().toISOString()
+    });
+  }
+
+  const newMsg = db.insert('messages', {
+    conversationId: convo.id,
+    senderId: user.id,
+    senderName: user.name,
+    recipientId: targetUserId,
+    text: initialMessage,
+    isRead: false
+  });
+
+  res.status(201).json({
+    success: true,
+    message: `تم فتح قناة تواصل مباشر مع ${targetUser.organizationName || targetUser.name} بنجاح!`,
+    conversationId: convo.id,
+    sentMessage: newMsg
+  });
+});
+
 export default router;

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Layers, Search, Filter, Plus, ShieldCheck, AlertTriangle,
-  MapPin, Droplets, Scale, Sparkles, CheckCircle2, X, Phone, Truck
+  MapPin, Droplets, Scale, Sparkles, CheckCircle2, X, Phone, Truck, MessageSquare
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
@@ -9,7 +9,7 @@ import { useToast } from '../context/ToastContext';
 
 export default function WasteMarketplacePage({ setActiveTab }) {
   const { user, isAuthenticated } = useAuth();
-  const { t } = useLang();
+  const { t, tr } = useLang();
   const { showToast } = useToast();
 
   const [listings, setListings] = useState([]);
@@ -41,6 +41,11 @@ export default function WasteMarketplacePage({ setActiveTab }) {
   const [rawSmartText, setRawSmartText] = useState('');
   const [extractingSpecs, setExtractingSpecs] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  // Direct Supplier Connect Modal
+  const [connectListing, setConnectListing] = useState(null);
+  const [connectMsg, setConnectMsg] = useState('');
+  const [sendingConnect, setSendingConnect] = useState(false);
 
   const fetchListings = () => {
     setLoading(true);
@@ -148,6 +153,45 @@ export default function WasteMarketplacePage({ setActiveTab }) {
       showToast('تعذر الاتصال بالخادم', 'error');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleQuickConnect = async (e) => {
+    e.preventDefault();
+    if (!isAuthenticated) {
+      showToast(tr('يرجى تسجيل الدخول أولاً للتواصل المباشر مع المورد', 'Connectez-vous pour contacter le fournisseur', 'Sign in first to message the supplier', 'ⴽⵛⴻⵎ ⴰⴽⴽⴻⵏ ⴰⴷ ⵜⴻⵎⵙⴰⵡⴰⴹⴻⴹ'), 'warning');
+      setConnectListing(null);
+      setActiveTab('auth');
+      return;
+    }
+
+    setSendingConnect(true);
+    try {
+      const token = localStorage.getItem('khashaba_token');
+      const res = await fetch('/api/community/quick-connect', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          targetUserId: connectListing.supplierId,
+          subject: `استفسار شراء/تثمين: ${connectListing.title}`,
+          initialMessage: connectMsg
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(data.message, 'success');
+        setConnectListing(null);
+        setConnectMsg('');
+      } else {
+        showToast(data.message || 'تعذر إرسال الرسالة', 'error');
+      }
+    } catch {
+      showToast('تعذر الاتصال بالخادم', 'error');
+    } finally {
+      setSendingConnect(false);
     }
   };
 
@@ -377,13 +421,32 @@ export default function WasteMarketplacePage({ setActiveTab }) {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => setActiveTab('logistics')}
-                  className="px-3.5 py-2 bg-[#173F35] hover:bg-[#4C956C] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1"
-                >
-                  <Truck className="w-3.5 h-3.5" />
-                  <span>طلب جمع ونقل</span>
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => {
+                      setConnectListing(item);
+                      setConnectMsg(tr(
+                        `مرحباً، أرغب في شراء/تثمين كمية من "${item.title}" لصناعة منتج خشبي مستدام. هل الكمية متوفرة؟`,
+                        `Bonjour, je souhaite acheter/valoriser "${item.title}". Est-ce disponible ?`,
+                        `Hello, I am interested in buying "${item.title}" for sustainable manufacturing.`,
+                        `ⴰⵣⵓⵍ, ⴱⵖⵉⵖ ⴰⴷ ⵙⵖⴻⵖ "${item.title}".`
+                      ));
+                    }}
+                    className="px-3 py-2 bg-[#BA824A]/15 hover:bg-[#BA824A]/30 text-[#173F35] dark:text-[#D8A472] rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                    title={t('directConnect')}
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>{tr('تواصل', 'Contacter', 'Connect', 'ⵎⵙⴰⵡⴰⴹ')}</span>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveTab('logistics')}
+                    className="px-3.5 py-2 bg-[#173F35] hover:bg-[#4C956C] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                  >
+                    <Truck className="w-3.5 h-3.5" />
+                    <span>{tr('طلب جمع', 'Collecte', 'Pickup', 'ⴰⵙⵎⵓⵏ')}</span>
+                  </button>
+                </div>
               </div>
 
             </div>
@@ -464,7 +527,7 @@ export default function WasteMarketplacePage({ setActiveTab }) {
               <div className="flex items-center justify-between font-bold text-[#173F35] dark:text-[#68B087]">
                 <span className="flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#BA824A]" />
-                  <span>التعبئة الذكية من النص الحر (AI Schema Extractor)</span>
+                  <span>{tr('التعبئة التلقائية من النص الحر', 'Remplissage automatique depuis texte', 'Auto-Fill Specs from Text', 'ⴰⵙⵓⵎⴻⵔ ⴰⵡⵓⵔⵎⴰⵏ')}</span>
                 </span>
               </div>
               <div className="flex gap-2">
@@ -479,9 +542,9 @@ export default function WasteMarketplacePage({ setActiveTab }) {
                   type="button"
                   onClick={handleSmartExtract}
                   disabled={extractingSpecs || !rawSmartText.trim()}
-                  className="px-3 py-2 bg-[#BA824A] hover:bg-[#D8A472] text-[#173F35] rounded-xl font-black text-[11px] disabled:opacity-50"
+                  className="px-3 py-2 bg-[#BA824A] hover:bg-[#D8A472] text-[#173F35] rounded-xl font-black text-[11px] disabled:opacity-50 cursor-pointer"
                 >
-                  {extractingSpecs ? 'جاري التحليل...' : 'استخلاص ذكي'}
+                  {extractingSpecs ? tr('جاري التحليل...', 'Analyse...', 'Parsing...', 'ⴰⵏⴰⴷⵉ...') : tr('تعبئة تلقائية', 'Remplir', 'Auto-Fill', 'ⵛⴰⵔ')}
                 </button>
               </div>
             </div>
@@ -602,6 +665,51 @@ export default function WasteMarketplacePage({ setActiveTab }) {
               </div>
             </form>
 
+          </div>
+        </div>
+      )}
+
+      {/* DIRECT SUPPLIER CONNECT MODAL */}
+      {connectListing && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#1f2824] rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#BA824A]/30 space-y-4 text-xs">
+            <div className="flex items-center justify-between pb-2 border-b border-gray-200 dark:border-gray-700">
+              <h3 className="text-sm font-black text-[#173F35] dark:text-[#F5F1E8]">
+                {t('directConnect')}: {connectListing.supplierName}
+              </h3>
+              <button onClick={() => setConnectListing(null)} aria-label="إغلاق">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form onSubmit={handleQuickConnect} className="space-y-3">
+              <p className="text-gray-500">
+                {tr(
+                  'أرسل رسالة مباشرة للاتفاق على شراء هذه الأخشاب أو المخلفات وتحويلها إلى منتوج نهائي:',
+                  'Envoyez un message direct pour acheter ou valoriser ce lot de bois :',
+                  'Send a direct message to buy or upcycle this wood lot into a final product:',
+                  'ⴰⵣⴻⵏ ⵉⵣⴻⵏ ⵓⵙⵔⵉⴷ ⵉ ⵜⵎⴻⵙⵖⵉⵡⵜ ⵏ ⵓⵙⴰⵖⵓⵔ-ⴰⴳⵉ:'
+                )}
+              </p>
+              <textarea
+                rows="4"
+                required
+                value={connectMsg}
+                onChange={(e) => setConnectMsg(e.target.value)}
+                className="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#252D2A]"
+              />
+              <div className="flex justify-end gap-2">
+                <button type="button" onClick={() => setConnectListing(null)} className="px-4 py-2 border rounded-xl font-bold">
+                  {tr('إلغاء', 'Annuler', 'Cancel', 'ⵙⴻⴼⵙⴻⵅ')}
+                </button>
+                <button
+                  type="submit"
+                  disabled={sendingConnect}
+                  className="px-5 py-2 bg-[#173F35] hover:bg-[#4C956C] text-white rounded-xl font-bold cursor-pointer"
+                >
+                  {sendingConnect ? '...' : tr('إرسال وفتح التواصل', 'Envoyer', 'Send & Connect', 'ⴰⵣⴻⵏ')}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

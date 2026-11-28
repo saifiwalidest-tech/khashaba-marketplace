@@ -4,7 +4,7 @@ import KhashabaLogo from './KhashabaLogo';
 import { useLang } from '../context/LangContext';
 
 export default function Footer({ setActiveTab }) {
-  const { t } = useLang();
+  const { t, tr } = useLang();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -25,10 +25,15 @@ export default function Footer({ setActiveTab }) {
           
           {/* Brand & Slogans */}
           <div className="lg:col-span-2 space-y-4">
-            <KhashabaLogo className="w-12 h-12" textColor="text-white" />
+            <KhashabaLogo className="w-12 h-12" showMessage={true} textColor="text-white" />
             
             <p className="text-sm font-semibold text-[#F5F1E8]/90 leading-relaxed max-w-md">
-              منصة رقمية متكاملة للوجستيك العكسي وتثمين مخلفات الخشب وتحويلها إلى ألواح مركبة ووحدات بناء مستدامة في الجزائر، انطلاقاً من ولاية بسكرة والتوسع نحو المستوى الوطني.
+              {tr(
+                'منصة رقمية متكاملة تربط سلسلة توريد الخشب من الشجرة إلى المنتوج النهائي لتثمين الأخشاب ومخلفاتها وفق الاقتصاد الدائري في الجزائر، انطلاقاً من ولاية بسكرة.',
+                'Plateforme numérique reliant toute la chaîne du bois de l\'arbre au produit final selon l\'économie circulaire en Algérie, à partir de Biskra.',
+                'Integrated digital platform connecting the wood supply chain from tree to final product under the circular economy in Algeria, starting from Biskra.',
+                'ⵜⴰⵖⴻⵔⵖⴻⵔⵜ ⵜⴰⵎⴹⴰⵏⵜ ⵉ ⵢⴻⵙⵙⴰⵡⴰⴹⴻⵏ ⴰⵣⵔⴰⵔ ⵏ ⵓⵙⴰⵖⵓⵔ ⵙⴻⴳ ⵓⴷⴷⴰⴳ ⴰⵔ ⵓⴼⴰⵔⵉⵙ ⴰⵏⴻⴳⴳⴰⵔⵓ ⴷⴻⴳ ⵍⴻⵣⵣⴰⵢⴻⵔ.'
+              )}
             </p>
 
             <div className="space-y-1 text-xs text-[#BA824A] font-inter">
@@ -197,17 +202,23 @@ export default function Footer({ setActiveTab }) {
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F5F1E8]/60">
-          <div>
-            © {new Date().getFullYear()} KHASHABA Green Marketplace. جميع الحقوق محفوظة للجمهورية الجزائرية الديمقراطية الشعبية.
+        {/* Copyright & Intellectual Property */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F5F1E8]/80">
+          <div className="font-bold">
+            © {new Date().getFullYear()} <span className="text-[#BA824A] font-mono">mechounechmansouriaymen</span> —{' '}
+            {tr(
+              'جميع حقوق الملكية الفكرية محفوظة لمنصة خشبة',
+              'Tous droits de propriété intellectuelle réservés',
+              'All Intellectual Property Rights Reserved',
+              'ⵉⵣⴻⵔⴼⴰⵏ ⵏ ⵜⵉⵍⵉⵜ ⵜⴰⵎⴻⴳⵣⵓⵜ ⵃⴻⵔⵣⴻⵏ'
+            )}
           </div>
           <div className="flex items-center gap-4">
-            <button onClick={() => setActiveTab('legal')} className="hover:text-white">سياسة الخصوصية</button>
+            <button onClick={() => setActiveTab('legal')} className="hover:text-white">{tr('سياسة الخصوصية', 'Confidentialité', 'Privacy', 'ⵜⴰⵙⴻⵔⵜⵉⵜ ⵏ ⵜⵓⴼⴼⵔⴰ')}</button>
             <span>•</span>
-            <button onClick={() => setActiveTab('legal')} className="hover:text-white">شروط الاستخدام</button>
+            <button onClick={() => setActiveTab('legal')} className="hover:text-white">{tr('شروط الاستخدام', 'Conditions', 'Terms', 'ⵜⵉⵡⵜⵉⵍⵉⵏ')}</button>
             <span>•</span>
-            <button onClick={() => setActiveTab('legal')} className="hover:text-white">حماية البيانات (ANPDP)</button>
+            <button onClick={() => setActiveTab('legal')} className="hover:text-white">ANPDP</button>
           </div>
         </div>
 

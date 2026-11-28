@@ -232,6 +232,58 @@
       "commercialRegister": "07/00-9999999B26",
       "nif": "002607099999999",
       "proVerificationStatus": "pending"
+    },
+    {
+      "id": "use_1795848370026_243fvl",
+      "createdAt": "2026-11-28T06:46:10.026Z",
+      "updatedAt": "2026-11-28T06:46:10.202Z",
+      "name": "كريم بلحاج",
+      "email": "test_1795848369361@khashaba.dz",
+      "passwordHash": "$2b$10$sybRZ8hXrv9eP/yO/CEo4On4/xuauZmwgtRCNc3nHNlbYXj6oVwEW",
+      "phone": "",
+      "role": "supplier",
+      "roles": [
+        "supplier"
+      ],
+      "organizationName": "",
+      "wilaya": "07 - بسكرة",
+      "address": "",
+      "isEmailVerified": true,
+      "verificationOtp": null,
+      "otpExpiry": "2026-11-28T07:01:10.025Z",
+      "twoFactorEnabled": false,
+      "isVerifiedPro": false,
+      "ecoPoints": 75,
+      "membershipTier": "عضو أخضر",
+      "commercialRegister": "07/00-9999999B26",
+      "nif": "002607099999999",
+      "proVerificationStatus": "pending"
+    },
+    {
+      "id": "use_1795848432456_0x7rlq",
+      "createdAt": "2026-11-28T06:47:12.456Z",
+      "updatedAt": "2026-11-28T06:47:12.609Z",
+      "name": "كريم بلحاج",
+      "email": "test_1795848432020@khashaba.dz",
+      "passwordHash": "$2b$10$1yhIJWkRBbcgsP9lk5GPru4uLJ8f2KBvBVCDve81uiWWhZx9syyEm",
+      "phone": "",
+      "role": "supplier",
+      "roles": [
+        "supplier"
+      ],
+      "organizationName": "",
+      "wilaya": "07 - بسكرة",
+      "address": "",
+      "isEmailVerified": true,
+      "verificationOtp": null,
+      "otpExpiry": "2026-11-28T07:02:12.455Z",
+      "twoFactorEnabled": false,
+      "isVerifiedPro": false,
+      "ecoPoints": 75,
+      "membershipTier": "عضو أخضر",
+      "commercialRegister": "07/00-9999999B26",
+      "nif": "002607099999999",
+      "proVerificationStatus": "pending"
     }
   ],
   "roles": [
@@ -575,6 +627,72 @@
         "lat": 34.8504,
         "lng": 5.7281
       }
+    },
+    {
+      "id": "was_1795848370197_ofu8t1",
+      "createdAt": "2026-11-28T06:46:10.198Z",
+      "updatedAt": "2026-11-28T06:46:10.198Z",
+      "title": "نشارة صنوبر فحص تجريبي",
+      "categoryId": "cat_clean_sawdust",
+      "categoryName": "نشارة الخشب النظيفة",
+      "supplierId": "use_1795848370026_243fvl",
+      "supplierName": "كريم بلحاج",
+      "wilaya": "07 - بسكرة",
+      "commune": "بسكرة",
+      "quantityKg": 2000,
+      "unit": "kg",
+      "priceDzd": 18,
+      "isFreeDonation": false,
+      "isNegotiable": false,
+      "moisturePercent": 11,
+      "cleanlinessRating": "نظيفة ومفروزة",
+      "impurityStatus": "خالية من المعادن",
+      "isQuarantineTreated": false,
+      "source": "مخلفات ورشة نجارة",
+      "frequency": "دفعة منتظمة",
+      "availableDate": "2026-11-28",
+      "status": "available",
+      "pickupTerms": "الاستلام في مقر المورد أو الشحن عبر أسطول خشبة",
+      "photos": [
+        "https://images.unsplash.com/photo-1546484475-7f7bd55792da?w=600"
+      ],
+      "coordinates": {
+        "lat": 34.8504,
+        "lng": 5.7281
+      }
+    },
+    {
+      "id": "was_1795848432604_o83ff9",
+      "createdAt": "2026-11-28T06:47:12.605Z",
+      "updatedAt": "2026-11-28T06:47:12.605Z",
+      "title": "نشارة صنوبر فحص تجريبي",
+      "categoryId": "cat_clean_sawdust",
+      "categoryName": "نشارة الخشب النظيفة",
+      "supplierId": "use_1795848432456_0x7rlq",
+      "supplierName": "كريم بلحاج",
+      "wilaya": "07 - بسكرة",
+      "commune": "بسكرة",
+      "quantityKg": 2000,
+      "unit": "kg",
+      "priceDzd": 18,
+      "isFreeDonation": false,
+      "isNegotiable": false,
+      "moisturePercent": 11,
+      "cleanlinessRating": "نظيفة ومفروزة",
+      "impurityStatus": "خالية من المعادن",
+      "isQuarantineTreated": false,
+      "source": "مخلفات ورشة نجارة",
+      "frequency": "دفعة منتظمة",
+      "availableDate": "2026-11-28",
+      "status": "available",
+      "pickupTerms": "الاستلام في مقر المورد أو الشحن عبر أسطول خشبة",
+      "photos": [
+        "https://images.unsplash.com/photo-1546484475-7f7bd55792da?w=600"
+      ],
+      "coordinates": {
+        "lat": 34.8504,
+        "lng": 5.7281
+      }
     }
   ],
   "products": [
@@ -834,6 +952,60 @@
       "rejectionReason": null,
       "notes": "",
       "handoverConfirmedAt": "2026-11-27T17:49:48.213Z"
+    },
+    {
+      "id": "col_1795848370265_zn773o",
+      "createdAt": "2026-11-28T06:46:10.265Z",
+      "updatedAt": "2026-11-28T06:46:10.295Z",
+      "trackingNumber": "KH-COL-2026-587",
+      "supplierId": "use_1795848370026_243fvl",
+      "supplierName": "كريم بلحاج",
+      "phone": "",
+      "wilaya": "07 - بسكرة",
+      "pickupAddress": "المنطقة الصناعية، بسكرة",
+      "wasteCategory": "نشارة خشب الصنوبر",
+      "estimatedWeightKg": 2000,
+      "verifiedWeightKg": null,
+      "scheduledDate": "2026-11-29",
+      "preferredTime": "10:00 صباحاً",
+      "status": "completed",
+      "transporterId": null,
+      "transporterName": null,
+      "assignedVehicle": null,
+      "estimatedCostDzd": 9500,
+      "qrCodeVerification": "QR-COL-CFH5M5",
+      "beforePhoto": null,
+      "afterPhoto": null,
+      "rejectionReason": null,
+      "notes": "",
+      "handoverConfirmedAt": "2026-11-28T06:46:10.295Z"
+    },
+    {
+      "id": "col_1795848432667_s7ns60",
+      "createdAt": "2026-11-28T06:47:12.667Z",
+      "updatedAt": "2026-11-28T06:47:12.696Z",
+      "trackingNumber": "KH-COL-2026-314",
+      "supplierId": "use_1795848432456_0x7rlq",
+      "supplierName": "كريم بلحاج",
+      "phone": "",
+      "wilaya": "07 - بسكرة",
+      "pickupAddress": "المنطقة الصناعية، بسكرة",
+      "wasteCategory": "نشارة خشب الصنوبر",
+      "estimatedWeightKg": 2000,
+      "verifiedWeightKg": null,
+      "scheduledDate": "2026-11-29",
+      "preferredTime": "10:00 صباحاً",
+      "status": "completed",
+      "transporterId": null,
+      "transporterName": null,
+      "assignedVehicle": null,
+      "estimatedCostDzd": 9500,
+      "qrCodeVerification": "QR-COL-92ZTER",
+      "beforePhoto": null,
+      "afterPhoto": null,
+      "rejectionReason": null,
+      "notes": "",
+      "handoverConfirmedAt": "2026-11-28T06:47:12.696Z"
     }
   ],
   "productionOrders": [
@@ -1189,6 +1361,184 @@
       "ecoPointsEarned": 530,
       "notes": "",
       "transactionReference": "SATIM-TXN-2026912169"
+    },
+    {
+      "id": "ord_1795848370360_zvm6sn",
+      "createdAt": "2026-11-28T06:46:10.360Z",
+      "updatedAt": "2026-11-28T06:46:10.435Z",
+      "orderNumber": "KH-ORD-2026-620",
+      "customerId": "use_1795848370026_243fvl",
+      "customerName": "كريم بلحاج",
+      "customerEmail": "test_1795848369361@khashaba.dz",
+      "phone": "",
+      "wilaya": "07 - بسكرة",
+      "shippingAddress": "حي العالية، بسكرة",
+      "items": [
+        {
+          "productId": "prd_composite_board_18",
+          "title": "لوح EcoBoard",
+          "quantity": 10,
+          "unitPriceDzd": 3850,
+          "totalDzd": 38500
+        }
+      ],
+      "subtotalDzd": 38500,
+      "shippingFeeDzd": 6000,
+      "vatDzd": 8455,
+      "totalAmountDzd": 52955,
+      "paymentMethod": "CIB_SATIM",
+      "paymentStatus": "paid_sandbox",
+      "isAdvancePayment": false,
+      "orderStatus": "confirmed",
+      "timeline": [
+        {
+          "status": "order_placed",
+          "title": "تم استلام الطلب وتأكيد المواصفات",
+          "done": true,
+          "date": "2026-11-28T06:46:10.359Z"
+        },
+        {
+          "status": "payment_confirmed",
+          "title": "تأكيد الدفع الإلكتروني أو التسبيق التعاقدي",
+          "done": true,
+          "date": "2026-11-28T06:46:10.435Z"
+        },
+        {
+          "status": "preparation",
+          "title": "تحضير المواد الخشبية الأولية والفرز",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "manufacturing",
+          "title": "عمليات التصنيع والكبس والمعالجة",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "qc_inspection",
+          "title": "مراقبة الجودة وفحص السلامة المخبري",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "ready_for_dispatch",
+          "title": "اكتمال التصنيع والتغليف وجاهزية الشحن",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "shipped",
+          "title": "الشحن على متن أسطول النقل اللوجستي",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "delivered",
+          "title": "التسليم والتوقيع على إثبات الاستلام بالـ QR",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "completed",
+          "title": "إغلاق الطلب وإصدار شهادة المساهمة البيئية",
+          "done": false,
+          "date": null
+        }
+      ],
+      "woodRecoveredKgEquivalent": 300,
+      "ecoPointsEarned": 530,
+      "notes": "",
+      "transactionReference": "SATIM-TXN-2026549229"
+    },
+    {
+      "id": "ord_1795848432757_5v89oe",
+      "createdAt": "2026-11-28T06:47:12.757Z",
+      "updatedAt": "2026-11-28T06:47:12.805Z",
+      "orderNumber": "KH-ORD-2026-634",
+      "customerId": "use_1795848432456_0x7rlq",
+      "customerName": "كريم بلحاج",
+      "customerEmail": "test_1795848432020@khashaba.dz",
+      "phone": "",
+      "wilaya": "07 - بسكرة",
+      "shippingAddress": "حي العالية، بسكرة",
+      "items": [
+        {
+          "productId": "prd_composite_board_18",
+          "title": "لوح EcoBoard",
+          "quantity": 10,
+          "unitPriceDzd": 3850,
+          "totalDzd": 38500
+        }
+      ],
+      "subtotalDzd": 38500,
+      "shippingFeeDzd": 6000,
+      "vatDzd": 8455,
+      "totalAmountDzd": 52955,
+      "paymentMethod": "CIB_SATIM",
+      "paymentStatus": "paid_sandbox",
+      "isAdvancePayment": false,
+      "orderStatus": "confirmed",
+      "timeline": [
+        {
+          "status": "order_placed",
+          "title": "تم استلام الطلب وتأكيد المواصفات",
+          "done": true,
+          "date": "2026-11-28T06:47:12.756Z"
+        },
+        {
+          "status": "payment_confirmed",
+          "title": "تأكيد الدفع الإلكتروني أو التسبيق التعاقدي",
+          "done": true,
+          "date": "2026-11-28T06:47:12.805Z"
+        },
+        {
+          "status": "preparation",
+          "title": "تحضير المواد الخشبية الأولية والفرز",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "manufacturing",
+          "title": "عمليات التصنيع والكبس والمعالجة",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "qc_inspection",
+          "title": "مراقبة الجودة وفحص السلامة المخبري",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "ready_for_dispatch",
+          "title": "اكتمال التصنيع والتغليف وجاهزية الشحن",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "shipped",
+          "title": "الشحن على متن أسطول النقل اللوجستي",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "delivered",
+          "title": "التسليم والتوقيع على إثبات الاستلام بالـ QR",
+          "done": false,
+          "date": null
+        },
+        {
+          "status": "completed",
+          "title": "إغلاق الطلب وإصدار شهادة المساهمة البيئية",
+          "done": false,
+          "date": null
+        }
+      ],
+      "woodRecoveredKgEquivalent": 300,
+      "ecoPointsEarned": 530,
+      "notes": "",
+      "transactionReference": "SATIM-TXN-2026703458"
     }
   ],
   "environmentalCertificates": [
@@ -1624,6 +1974,180 @@
         "amountDzd": 52955
       },
       "timestamp": "2026-11-27T17:49:48.268Z"
+    },
+    {
+      "id": "aud_1795848370038_9g1vm6",
+      "createdAt": "2026-11-28T06:46:10.039Z",
+      "updatedAt": "2026-11-28T06:46:10.039Z",
+      "action": "USER_REGISTERED",
+      "userId": "anonymous",
+      "userEmail": null,
+      "ip": "127.0.0.1",
+      "details": {
+        "email": "test_1795848369361@khashaba.dz",
+        "role": "supplier"
+      },
+      "timestamp": "2026-11-28T06:46:10.038Z"
+    },
+    {
+      "id": "aud_1795848370170_wivxq2",
+      "createdAt": "2026-11-28T06:46:10.170Z",
+      "updatedAt": "2026-11-28T06:46:10.170Z",
+      "action": "PRO_VERIFICATION_SUBMITTED",
+      "userId": "use_1795848370026_243fvl",
+      "userEmail": "test_1795848369361@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "userId": "use_1795848370026_243fvl",
+        "rc": "07/00-9999999B26"
+      },
+      "timestamp": "2026-11-28T06:46:10.170Z"
+    },
+    {
+      "id": "aud_1795848370205_cya4ac",
+      "createdAt": "2026-11-28T06:46:10.205Z",
+      "updatedAt": "2026-11-28T06:46:10.205Z",
+      "action": "WASTE_LISTING_CREATED",
+      "userId": "use_1795848370026_243fvl",
+      "userEmail": "test_1795848369361@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "listingId": "was_1795848370197_ofu8t1",
+        "quantityKg": 2000,
+        "isTreated": false
+      },
+      "timestamp": "2026-11-28T06:46:10.205Z"
+    },
+    {
+      "id": "aud_1795848370270_nmiu8h",
+      "createdAt": "2026-11-28T06:46:10.270Z",
+      "updatedAt": "2026-11-28T06:46:10.270Z",
+      "action": "COLLECTION_REQUEST_CREATED",
+      "userId": "use_1795848370026_243fvl",
+      "userEmail": "test_1795848369361@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "requestId": "col_1795848370265_zn773o",
+        "trackingNumber": "KH-COL-2026-587"
+      },
+      "timestamp": "2026-11-28T06:46:10.269Z"
+    },
+    {
+      "id": "aud_1795848370365_lvybxq",
+      "createdAt": "2026-11-28T06:46:10.365Z",
+      "updatedAt": "2026-11-28T06:46:10.365Z",
+      "action": "ORDER_CREATED",
+      "userId": "use_1795848370026_243fvl",
+      "userEmail": "test_1795848369361@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "orderNumber": "KH-ORD-2026-620",
+        "totalAmountDzd": 52955,
+        "paymentMethod": "CIB_SATIM"
+      },
+      "timestamp": "2026-11-28T06:46:10.365Z"
+    },
+    {
+      "id": "aud_1795848370439_csk5xq",
+      "createdAt": "2026-11-28T06:46:10.439Z",
+      "updatedAt": "2026-11-28T06:46:10.439Z",
+      "action": "PAYMENT_PROCESSED_SANDBOX",
+      "userId": "use_1795848370026_243fvl",
+      "userEmail": "test_1795848369361@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "orderId": "ord_1795848370360_zvm6sn",
+        "txnId": "SATIM-TXN-2026549229",
+        "amountDzd": 52955
+      },
+      "timestamp": "2026-11-28T06:46:10.439Z"
+    },
+    {
+      "id": "aud_1795848432467_1j13ug",
+      "createdAt": "2026-11-28T06:47:12.467Z",
+      "updatedAt": "2026-11-28T06:47:12.467Z",
+      "action": "USER_REGISTERED",
+      "userId": "anonymous",
+      "userEmail": null,
+      "ip": "127.0.0.1",
+      "details": {
+        "email": "test_1795848432020@khashaba.dz",
+        "role": "supplier"
+      },
+      "timestamp": "2026-11-28T06:47:12.467Z"
+    },
+    {
+      "id": "aud_1795848432577_0rhp6p",
+      "createdAt": "2026-11-28T06:47:12.577Z",
+      "updatedAt": "2026-11-28T06:47:12.577Z",
+      "action": "PRO_VERIFICATION_SUBMITTED",
+      "userId": "use_1795848432456_0x7rlq",
+      "userEmail": "test_1795848432020@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "userId": "use_1795848432456_0x7rlq",
+        "rc": "07/00-9999999B26"
+      },
+      "timestamp": "2026-11-28T06:47:12.577Z"
+    },
+    {
+      "id": "aud_1795848432614_dsm15q",
+      "createdAt": "2026-11-28T06:47:12.614Z",
+      "updatedAt": "2026-11-28T06:47:12.614Z",
+      "action": "WASTE_LISTING_CREATED",
+      "userId": "use_1795848432456_0x7rlq",
+      "userEmail": "test_1795848432020@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "listingId": "was_1795848432604_o83ff9",
+        "quantityKg": 2000,
+        "isTreated": false
+      },
+      "timestamp": "2026-11-28T06:47:12.614Z"
+    },
+    {
+      "id": "aud_1795848432673_s4ysj4",
+      "createdAt": "2026-11-28T06:47:12.673Z",
+      "updatedAt": "2026-11-28T06:47:12.673Z",
+      "action": "COLLECTION_REQUEST_CREATED",
+      "userId": "use_1795848432456_0x7rlq",
+      "userEmail": "test_1795848432020@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "requestId": "col_1795848432667_s7ns60",
+        "trackingNumber": "KH-COL-2026-314"
+      },
+      "timestamp": "2026-11-28T06:47:12.672Z"
+    },
+    {
+      "id": "aud_1795848432764_rze7ye",
+      "createdAt": "2026-11-28T06:47:12.764Z",
+      "updatedAt": "2026-11-28T06:47:12.764Z",
+      "action": "ORDER_CREATED",
+      "userId": "use_1795848432456_0x7rlq",
+      "userEmail": "test_1795848432020@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "orderNumber": "KH-ORD-2026-634",
+        "totalAmountDzd": 52955,
+        "paymentMethod": "CIB_SATIM"
+      },
+      "timestamp": "2026-11-28T06:47:12.763Z"
+    },
+    {
+      "id": "aud_1795848432811_83ff3c",
+      "createdAt": "2026-11-28T06:47:12.811Z",
+      "updatedAt": "2026-11-28T06:47:12.811Z",
+      "action": "PAYMENT_PROCESSED_SANDBOX",
+      "userId": "use_1795848432456_0x7rlq",
+      "userEmail": "test_1795848432020@khashaba.dz",
+      "ip": "127.0.0.1",
+      "details": {
+        "orderId": "ord_1795848432757_5v89oe",
+        "txnId": "SATIM-TXN-2026703458",
+        "amountDzd": 52955
+      },
+      "timestamp": "2026-11-28T06:47:12.810Z"
     }
   ],
   "professionalVerifications": [
@@ -1654,6 +2178,34 @@
       "documentsNote": "تم رفع السجل التجاري والبطاقة الجبائية للتحقق",
       "status": "pending",
       "submissionDate": "2026-11-27T17:49:48.150Z"
+    },
+    {
+      "id": "pro_1795848370159_ticx5r",
+      "createdAt": "2026-11-28T06:46:10.159Z",
+      "updatedAt": "2026-11-28T06:46:10.161Z",
+      "userId": "use_1795848370026_243fvl",
+      "userName": "كريم بلحاج",
+      "userEmail": "test_1795848369361@khashaba.dz",
+      "commercialRegister": "07/00-9999999B26",
+      "nif": "002607099999999",
+      "activityType": "supplier",
+      "documentsNote": "تم رفع السجل التجاري والبطاقة الجبائية للتحقق",
+      "status": "pending",
+      "submissionDate": "2026-11-28T06:46:10.159Z"
+    },
+    {
+      "id": "pro_1795848432566_25kcee",
+      "createdAt": "2026-11-28T06:47:12.566Z",
+      "updatedAt": "2026-11-28T06:47:12.566Z",
+      "userId": "use_1795848432456_0x7rlq",
+      "userName": "كريم بلحاج",
+      "userEmail": "test_1795848432020@khashaba.dz",
+      "commercialRegister": "07/00-9999999B26",
+      "nif": "002607099999999",
+      "activityType": "supplier",
+      "documentsNote": "تم رفع السجل التجاري والبطاقة الجبائية للتحقق",
+      "status": "pending",
+      "submissionDate": "2026-11-28T06:47:12.566Z"
     }
   ],
   "paymentTransactions": [
@@ -1697,6 +2249,48 @@
         "message": "Transaction approuvée par le serveur d'autorisation SATIM/GIE Monétique (Mode Sandbox)",
         "authCode": "382415",
         "timestamp": "2026-11-27T17:49:48.258Z"
+      }
+    },
+    {
+      "id": "pay_1795848370405_6c9of7",
+      "createdAt": "2026-11-28T06:46:10.405Z",
+      "updatedAt": "2026-11-28T06:46:10.405Z",
+      "transactionId": "SATIM-TXN-2026549229",
+      "orderId": "ord_1795848370360_zvm6sn",
+      "orderNumber": "KH-ORD-2026-620",
+      "customerId": "use_1795848370026_243fvl",
+      "customerName": "كريم بلحاج",
+      "amountDzd": 52955,
+      "currency": "DZD",
+      "paymentMethod": "CIB_SATIM",
+      "maskedCard": "N/A",
+      "status": "success_sandbox",
+      "gatewayResponse": {
+        "code": "00",
+        "message": "Transaction approuvée par le serveur d'autorisation SATIM/GIE Monétique (Mode Sandbox)",
+        "authCode": "509852",
+        "timestamp": "2026-11-28T06:46:10.405Z"
+      }
+    },
+    {
+      "id": "pay_1795848432794_iytxzm",
+      "createdAt": "2026-11-28T06:47:12.794Z",
+      "updatedAt": "2026-11-28T06:47:12.794Z",
+      "transactionId": "SATIM-TXN-2026703458",
+      "orderId": "ord_1795848432757_5v89oe",
+      "orderNumber": "KH-ORD-2026-634",
+      "customerId": "use_1795848432456_0x7rlq",
+      "customerName": "كريم بلحاج",
+      "amountDzd": 52955,
+      "currency": "DZD",
+      "paymentMethod": "CIB_SATIM",
+      "maskedCard": "N/A",
+      "status": "success_sandbox",
+      "gatewayResponse": {
+        "code": "00",
+        "message": "Transaction approuvée par le serveur d'autorisation SATIM/GIE Monétique (Mode Sandbox)",
+        "authCode": "839721",
+        "timestamp": "2026-11-28T06:47:12.794Z"
       }
     }
   ]

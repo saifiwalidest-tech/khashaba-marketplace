@@ -1,23 +1,16 @@
 import express from 'express';
 import db from '../db/db.js';
 import { authenticate, logAudit } from '../middleware/auth.js';
+import { computeRealPlatformMetrics } from '../services/agentOrchestrator.js';
 
 const router = express.Router();
 
-// GET REAL-TIME ENVIRONMENTAL IMPACT METRICS
+// GET REAL-TIME DYNAMIC ENVIRONMENTAL IMPACT METRICS (NO FABRICATED NUMBERS)
 router.get('/metrics', (req, res) => {
-  const stats = db.getImpactStats();
-  const certsCount = db.find('environmentalCertificates').length;
-
+  const metrics = computeRealPlatformMetrics();
   res.json({
     success: true,
-    metrics: {
-      ...stats,
-      certificatesIssuedCount: certsCount,
-      treesPreservedEquivalent: Math.round((stats.co2AvoidedTons * 1000) / 22), // 1 mature tree absorbs ~22kg CO2/year
-      dieselFuelAvoidedLiters: Math.round(stats.energySavedKwh * 0.26),
-      methodologyNote: 'معامل الحساب المعتمد: كل 1 كغ من مخلفات الخشب المحولة من الردم أو الحرق العشوائي يجنب انبعاث ما يعادل 1.8 كغ مكافئ CO2 ويحفظ الموارد الغابية الطبيعية.'
-    }
+    metrics
   });
 });
 
@@ -43,7 +36,7 @@ router.get('/verify/:certNumber', (req, res) => {
   });
 });
 
-// LIST ALL ISSUED CERTIFICATES (FOR USER OR PUBLIC DIRECTORY)
+// LIST ALL ISSUED CERTIFICATES
 router.get('/certificates', (req, res) => {
   const certs = db.find('environmentalCertificates');
   res.json({ success: true, count: certs.length, certificates: certs });
@@ -86,7 +79,7 @@ router.post('/certificates', authenticate, (req, res) => {
 
   res.status(201).json({
     success: true,
-    message: `تم إصدار الشهادة الرقمية للمساهمة البيئية بنجاح وتوليد رمز الاستجابة السريعة QR للتحقق!`,
+    message: 'تم إصدار الشهادة الرقمية للمساهمة البيئية بنجاح وتوليد رمز الاستجابة السريعة QR للتحقق!',
     certificate: newCert
   });
 });

@@ -2,17 +2,17 @@ import React, { useState } from 'react';
 import {
   Menu, X, Sun, Moon, Globe, ShoppingBag, User, LogOut,
   Sparkles, ShieldCheck, ChevronDown, Bell, Layers, Truck,
-  Cpu, FileCheck, Award, Users, Scale
+  Cpu, FileCheck, Award, Users, Scale, Volume2
 } from 'lucide-react';
 import KhashabaLogo from './KhashabaLogo';
 import { useAuth } from '../context/AuthContext';
-import { useLang } from '../context/LangContext';
+import { useLang, LANGUAGE_LIST } from '../context/LangContext';
 import { useTheme } from '../context/ThemeContext';
 import { useCart } from '../context/CartContext';
 
-export default function Navbar({ activeTab, setActiveTab }) {
+export default function Navbar({ activeTab, setActiveTab, onOpenAudio }) {
   const { user, isAuthenticated, logout, activeRole, demoLogin, switchRole } = useAuth();
-  const { lang, setLang, t, isRtl } = useLang();
+  const { lang, setLang, t, tr, isRtl } = useLang();
   const { theme, toggleTheme } = useTheme();
   const { totalItemsCount, setIsCartOpen } = useCart();
 
@@ -120,37 +120,43 @@ export default function Navbar({ activeTab, setActiveTab }) {
               )}
             </div>
 
-            {/* Language Selector */}
+            {/* 3-Minute Audio Guide Icon Button */}
+            <button
+              onClick={onOpenAudio}
+              aria-label={t('audioGuideBtn')}
+              title={t('audioGuideBtn')}
+              className="min-w-[44px] min-h-[44px] px-2.5 flex items-center justify-center gap-1.5 rounded-lg bg-[#4C956C]/15 text-[#173F35] dark:text-[#68B087] hover:bg-[#4C956C]/25 border border-[#4C956C]/30 transition-colors cursor-pointer"
+            >
+              <Volume2 className="w-5 h-5 text-[#4C956C]" />
+              <span className="hidden lg:inline text-[11px] font-bold font-mono">3:00</span>
+            </button>
+
+            {/* Language Selector (AR / FR / EN / TZM) */}
             <div className="relative">
               <button
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
-                aria-label="تغيير اللغة"
+                aria-label={tr('تغيير اللغة', 'Changer de langue', 'Change language', 'ⴱⴻⴷⴷⴻⵍ ⵜⵓⵜⵍⴰⵢⵜ')}
                 aria-expanded={langMenuOpen}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
-                title="تغيير اللغة"
+                className="min-w-[44px] min-h-[44px] px-2 flex items-center justify-center gap-1 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                title={tr('تغيير اللغة', 'Changer de langue', 'Change language', 'ⴱⴻⴷⴷⴻⵍ ⵜⵓⵜⵍⴰⵢⵜ')}
               >
                 <Globe className="w-5 h-5" />
+                <span className="text-[10px] font-mono font-bold uppercase">{lang}</span>
               </button>
               {langMenuOpen && (
-                <div className="absolute top-full mt-2 w-28 bg-white dark:bg-[#252D2A] rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
-                  <button
-                    onClick={() => { setLang('ar'); setLangMenuOpen(false); }}
-                    className={`w-full text-center px-3 py-1.5 text-xs font-bold ${lang === 'ar' ? 'text-[#4C956C] bg-green-50 dark:bg-green-900/20' : ''}`}
-                  >
-                    العربية
-                  </button>
-                  <button
-                    onClick={() => { setLang('fr'); setLangMenuOpen(false); }}
-                    className={`w-full text-center px-3 py-1.5 text-xs font-bold ${lang === 'fr' ? 'text-[#4C956C] bg-green-50 dark:bg-green-900/20' : ''}`}
-                  >
-                    Français
-                  </button>
-                  <button
-                    onClick={() => { setLang('en'); setLangMenuOpen(false); }}
-                    className={`w-full text-center px-3 py-1.5 text-xs font-bold ${lang === 'en' ? 'text-[#4C956C] bg-green-50 dark:bg-green-900/20' : ''}`}
-                  >
-                    English
-                  </button>
+                <div className="absolute top-full mt-2 w-36 bg-white dark:bg-[#252D2A] rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-1 z-50">
+                  {LANGUAGE_LIST.map((item) => (
+                    <button
+                      key={item.code}
+                      onClick={() => { setLang(item.code); setLangMenuOpen(false); }}
+                      className={`w-full text-center px-3 py-2 text-xs font-bold flex items-center justify-between hover:bg-[#F5F1E8] dark:hover:bg-[#173F35] ${
+                        lang === item.code ? 'text-[#4C956C] bg-green-50 dark:bg-green-900/20' : ''
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-[10px] font-mono opacity-60 uppercase">{item.code}</span>
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
