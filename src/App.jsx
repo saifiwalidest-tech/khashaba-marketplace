@@ -6,10 +6,8 @@ import { CartProvider } from './context/CartContext';
 import { ToastProvider } from './context/ToastContext';
 
 import Navbar from './components/Navbar';
-import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import AIModal from './components/AIModal';
-import AudioGuidePlayer from './components/AudioGuidePlayer';
 import { ScrollProgress } from './components/magicui/ScrollProgress';
 
 // Code-split pages for fast initial load & Core Web Vitals (UI/UX Pro Max Performance)
@@ -39,12 +37,11 @@ function PageLoader() {
 function MainApp() {
   const [activeTab, setActiveTab] = useState('home');
   const [isAiOpen, setIsAiOpen] = useState(false);
-  const [isAudioOpen, setIsAudioOpen] = useState(false);
 
   const renderContent = () => {
     switch (activeTab) {
       case 'home':
-        return <HomePage setActiveTab={setActiveTab} onOpenAudio={() => setIsAudioOpen(true)} />;
+        return <HomePage setActiveTab={setActiveTab} />;
       case 'waste':
         return <WasteMarketplacePage setActiveTab={setActiveTab} />;
       case 'configurator':
@@ -78,7 +75,7 @@ function MainApp() {
     <div className="min-h-screen flex flex-col justify-between transition-colors">
       <ScrollProgress />
       <div>
-        <Navbar activeTab={activeTab} setActiveTab={setActiveTab} onOpenAudio={() => setIsAudioOpen(true)} />
+        <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="animate-in fade-in duration-150">
           <Suspense fallback={<PageLoader />}>
             {renderContent()}
@@ -86,10 +83,8 @@ function MainApp() {
         </main>
       </div>
 
-      <Footer setActiveTab={setActiveTab} />
       <CartDrawer setActiveTab={setActiveTab} />
       <AIModal isOpen={isAiOpen} setIsOpen={setIsAiOpen} setActiveTab={setActiveTab} />
-      <AudioGuidePlayer isOpen={isAudioOpen} setIsOpen={setIsAudioOpen} />
     </div>
   );
 }

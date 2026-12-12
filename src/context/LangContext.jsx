@@ -43,12 +43,9 @@ const translations = {
     addToCart: 'إضافة للسلة',
     requestQuotation: 'طلب عرض سعر',
     downloadPdf: 'تحميل كملف PDF',
-    audioGuideTitle: 'دليل صوتي (3 دقائق)',
-    audioGuideBtn: 'استمع لشرح الاقتصاد الدائري والمنصة (3 د)',
     helpBotName: 'مرشد خشبة',
     helpBotSubtitle: 'إجابات فورية وتوجيه سريع داخل المنصة',
-    directConnect: 'تواصل مباشر مع المورد',
-    rightsOwner: 'mechounechmansouriaymen'
+    directConnect: 'تواصل مباشر مع المورد'
   },
   fr: {
     brandName: 'KHASHABA',
@@ -92,12 +89,9 @@ const translations = {
     addToCart: 'Ajouter au panier',
     requestQuotation: 'Demander un devis',
     downloadPdf: 'Télécharger en PDF',
-    audioGuideTitle: 'Guide Audio (3 min)',
-    audioGuideBtn: 'Écouter le guide Économie Circulaire (3 min)',
     helpBotName: 'Guide Khashaba',
     helpBotSubtitle: 'Réponses rapides et orientation sur la plateforme',
-    directConnect: 'Contact direct fournisseur',
-    rightsOwner: 'mechounechmansouriaymen'
+    directConnect: 'Contact direct fournisseur'
   },
   en: {
     brandName: 'KHASHABA',
@@ -141,12 +135,9 @@ const translations = {
     addToCart: 'Add to Cart',
     requestQuotation: 'Request Quote',
     downloadPdf: 'Download PDF',
-    audioGuideTitle: 'Audio Guide (3 min)',
-    audioGuideBtn: 'Listen: Circular Economy & Platform (3 min)',
     helpBotName: 'Khashaba Guide',
     helpBotSubtitle: 'Instant answers without searching the site',
-    directConnect: 'Connect with Supplier',
-    rightsOwner: 'mechounechmansouriaymen'
+    directConnect: 'Connect with Supplier'
   },
   tzm: {
     brandName: 'ⵅⴰⵛⴰⴱⴰ',
@@ -190,12 +181,9 @@ const translations = {
     addToCart: 'ⵔⵏⵓ ⵖⴻⵔ ⵜⵙⵓⵏⴰⵖⵜ',
     requestQuotation: 'ⵙⵓⵜⴻⵔ ⵙⵙⵓⵎⴰ',
     downloadPdf: 'ⵙⴰⴷⴻⵔ PDF',
-    audioGuideTitle: 'ⴰⵎⴰⵡⴰⵢ ⴰⵎⴻⵙⵍⴰⵢ (3 ⵜⴻⵙⴷⴰⴷⵉⵏ)',
-    audioGuideBtn: 'ⵙⴻⵍ ⵉ ⵓⵙⴻⴼⵔⵓ ⵏ ⵜⴷⴰⵎⵙⴰ ⵜⴰⵎⴻⵖⵔⵓⴷⵜ (3 min)',
     helpBotName: 'ⴰⵎⴰⵡⴰⵢ ⵏ ⵅⴰⵛⴰⴱⴰ',
     helpBotSubtitle: 'ⵜⵉⵔⵉⵔⵉⵢⵉⵏ ⵜⵉⵎⴻⵣⵡⵓⵔⴰ ⵙⵔⵉⴷ',
-    directConnect: 'ⴰⵎⵙⴰⵡⴰⴹ ⵓⵙⵔⵉⴷ',
-    rightsOwner: 'mechounechmansouriaymen'
+    directConnect: 'ⴰⵎⵙⴰⵡⴰⴹ ⵓⵙⵔⵉⴷ'
   }
 };
 

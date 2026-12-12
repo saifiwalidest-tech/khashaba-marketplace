@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Layers, Shield, Home, ArrowLeft, Truck, Award, Trees,
   CheckCircle2, ChevronRight, BarChart3, Factory, FileCheck,
-  MapPin, ShieldCheck, Volume2, MessageSquare
+  MapPin, ShieldCheck, MessageSquare
 } from 'lucide-react';
 import KhashabaLogo from '../components/KhashabaLogo';
 import { useLang } from '../context/LangContext';
@@ -17,7 +17,7 @@ import { AnimatedShinyText } from '../components/magicui/AnimatedShinyText';
 import { DotPattern } from '../components/magicui/DotPattern';
 import { AnimatedCircularProgressBar } from '../components/magicui/AnimatedCircularProgressBar';
 
-export default function HomePage({ setActiveTab, onOpenAudio }) {
+export default function HomePage({ setActiveTab }) {
   const { lang, t, tr, isRtl } = useLang();
   useAuth();
 
@@ -194,14 +194,6 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
                     className="px-5 py-3 min-h-[44px] bg-[#4C956C] hover:bg-[#68B087] text-white font-bold text-sm rounded-xl transition-all shadow-md hover:-translate-y-0.5 cursor-pointer"
                   >
                     {t('heroOfferWaste')}
-                  </button>
-
-                  <button
-                    onClick={onOpenAudio}
-                    className="px-5 py-3 min-h-[44px] bg-white/15 hover:bg-white/25 text-white font-bold text-sm rounded-xl border border-[#BA824A]/60 transition-all flex items-center gap-2 cursor-pointer"
-                  >
-                    <Volume2 className="w-4 h-4 text-[#BA824A]" />
-                    <span>{t('audioGuideBtn')}</span>
                   </button>
 
                   <button

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Menu, X, Sun, Moon, Globe, ShoppingBag, User, LogOut,
   Sparkles, ShieldCheck, ChevronDown, Bell, Layers, Truck,
-  Cpu, FileCheck, Award, Users, Scale, Volume2
+  Cpu, FileCheck, Award, Users, Scale
 } from 'lucide-react';
 import KhashabaLogo from './KhashabaLogo';
 import { useAuth } from '../context/AuthContext';
@@ -10,7 +10,7 @@ import { useLang, LANGUAGE_LIST } from '../context/LangContext';
 import { useTheme } from '../context/ThemeContext';
 import { useCart } from '../context/CartContext';
 
-export default function Navbar({ activeTab, setActiveTab, onOpenAudio }) {
+export default function Navbar({ activeTab, setActiveTab }) {
   const { user, isAuthenticated, logout, activeRole, demoLogin, switchRole } = useAuth();
   const { lang, setLang, t, tr, isRtl } = useLang();
   const { theme, toggleTheme } = useTheme();
@@ -118,17 +118,6 @@ export default function Navbar({ activeTab, setActiveTab, onOpenAudio }) {
                 </div>
               )}
             </div>
-
-            {/* 3-Minute Audio Guide Icon Button */}
-            <button
-              onClick={onOpenAudio}
-              aria-label={t('audioGuideBtn')}
-              title={t('audioGuideBtn')}
-              className="min-w-[44px] min-h-[44px] px-2.5 flex items-center justify-center gap-1.5 rounded-lg bg-[#4C956C]/15 text-[#173F35] dark:text-[#68B087] hover:bg-[#4C956C]/25 border border-[#4C956C]/30 transition-colors cursor-pointer"
-            >
-              <Volume2 className="w-5 h-5 text-[#4C956C]" />
-              <span className="hidden lg:inline text-[11px] font-bold font-mono">3:00</span>
-            </button>
 
             {/* Language Selector (AR / FR / EN / TZM) */}
             <div className="relative">
