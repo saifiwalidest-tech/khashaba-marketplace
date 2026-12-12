@@ -63,7 +63,7 @@ export default function ProductsMarketplacePage({ setActiveTab }) {
             </span>
           </div>
           <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
-            ألواح مركبة، عوازل طبيعية، كبائن صحراوية وأثاث حضري مصنع من خشب مسترجع محلياً في بسكرة
+            ألواح مركبة، عوازل طبيعية، ألعاب بلاستيكية مُعاد تدويرها، باقات زراعة الأشجار، وبعض المتناقضات البيئية
           </p>
         </div>
 
@@ -146,6 +146,12 @@ export default function ProductsMarketplacePage({ setActiveTab }) {
                     {p.recycledWoodPercent}% مواد مسترجعة
                   </div>
 
+                  {p.isContradiction && (
+                    <div className="absolute top-3 left-3 bg-purple-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                      ⚡ متناقضة
+                    </div>
+                  )}
+
                   {p.isCertifiedLab && (
                     <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
@@ -171,6 +177,12 @@ export default function ProductsMarketplacePage({ setActiveTab }) {
                   <p className="text-gray-600 dark:text-gray-400 text-[11px] line-clamp-2">
                     {p.description}
                   </p>
+
+                  {p.contradictionNote && (
+                    <div className="p-2 rounded-lg bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 text-[11px] text-purple-800 dark:text-purple-200 font-semibold">
+                      ⚡ {p.contradictionNote}
+                    </div>
+                  )}
 
                   {/* Technical Specs Summary */}
                   <div className="grid grid-cols-2 gap-2 p-2 bg-gray-50 dark:bg-[#1a211e] rounded-xl text-[10px] font-mono text-gray-600 dark:text-gray-400">

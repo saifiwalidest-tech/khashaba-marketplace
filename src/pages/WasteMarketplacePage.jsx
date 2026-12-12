@@ -372,6 +372,16 @@ export default function WasteMarketplacePage({ setActiveTab }) {
                         <AlertTriangle className="w-3 h-3" /> منطقة عزل بيئي
                       </span>
                     )}
+                    {item.isCityCleanup && (
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-600 text-white">
+                        🌿 تنظيف ورسكلة
+                      </span>
+                    )}
+                    {item.isContradiction && (
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-700 text-white">
+                        ⚡ متناقضة
+                      </span>
+                    )}
                   </div>
 
                   <div className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1">
@@ -405,6 +415,12 @@ export default function WasteMarketplacePage({ setActiveTab }) {
                   <p className="text-[11px] text-gray-500 line-clamp-2">
                     {item.cleanlinessRating} • {item.source}
                   </p>
+
+                  {item.contradictionNote && (
+                    <div className="p-2 rounded-lg bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 text-[11px] text-purple-800 dark:text-purple-200 font-semibold">
+                      ⚡ {item.contradictionNote}
+                    </div>
+                  )}
                 </div>
               </div>
 

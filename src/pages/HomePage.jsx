@@ -50,7 +50,7 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
     fetch('/api/products')
       .then(res => res.json())
       .then(data => {
-        if (data.success) setFeaturedProducts(data.products.slice(0, 3));
+        if (data.success) setFeaturedProducts(data.products.slice(0, 6));
       })
       .catch(console.error);
 
