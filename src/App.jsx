@@ -15,7 +15,6 @@ import { ScrollProgress } from './components/magicui/ScrollProgress';
 // Code-split pages for fast initial load & Core Web Vitals (UI/UX Pro Max Performance)
 const HomePage = lazy(() => import('./pages/HomePage'));
 const WasteMarketplacePage = lazy(() => import('./pages/WasteMarketplacePage'));
-const ProductsMarketplacePage = lazy(() => import('./pages/ProductsMarketplacePage'));
 const ConfiguratorPage = lazy(() => import('./pages/ConfiguratorPage'));
 const LogisticsPage = lazy(() => import('./pages/LogisticsPage'));
 const ProductionERPPage = lazy(() => import('./pages/ProductionERPPage'));
@@ -48,8 +47,6 @@ function MainApp() {
         return <HomePage setActiveTab={setActiveTab} onOpenAudio={() => setIsAudioOpen(true)} />;
       case 'waste':
         return <WasteMarketplacePage setActiveTab={setActiveTab} />;
-      case 'products':
-        return <ProductsMarketplacePage setActiveTab={setActiveTab} />;
       case 'configurator':
         return <ConfiguratorPage setActiveTab={setActiveTab} />;
       case 'logistics':

@@ -64,11 +64,6 @@ export default function Footer({ setActiveTab }) {
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('products')} className="hover:text-white transition-colors">
-                  سوق المنتجات المستدامة
-                </button>
-              </li>
-              <li>
                 <button onClick={() => setActiveTab('configurator')} className="hover:text-white transition-colors">
                   أداة تخصيص وحدات البناء
                 </button>

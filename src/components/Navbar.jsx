@@ -24,7 +24,6 @@ export default function Navbar({ activeTab, setActiveTab, onOpenAudio }) {
   const navLinks = [
     { id: 'home', label: t('navHome') },
     { id: 'waste', label: t('navWaste') },
-    { id: 'products', label: t('navProducts') },
     { id: 'configurator', label: t('navConfigurator') },
     { id: 'logistics', label: t('navLogistics') },
     { id: 'production', label: t('navProduction') },

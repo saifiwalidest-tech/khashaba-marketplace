@@ -4,7 +4,7 @@
       "id": "usr_super_admin",
       "name": "المهندس عبد الرزاق بن عمار",
       "email": "admin@khashaba.dz",
-      "passwordHash": "$2b$10$DTxl1HbImBRV5NUwoaLjneWXsRMIniu1TwKywv8c9Mkou.bA2n.L2",
+      "passwordHash": "$2b$10$CA1lvG4C2l3LKeK69V2Rc.F5HjnRRiH8hqtZgd0PCZTF7oZL2gsZa",
       "phone": "+213550123456",
       "role": "super_admin",
       "roles": [
@@ -23,7 +23,7 @@
       "id": "usr_supplier_biskra",
       "name": "سفيان زراري (ورشة الزيبان للنجارة)",
       "email": "supplier.biskra@khashaba.dz",
-      "passwordHash": "$2b$10$DTxl1HbImBRV5NUwoaLjneWXsRMIniu1TwKywv8c9Mkou.bA2n.L2",
+      "passwordHash": "$2b$10$CA1lvG4C2l3LKeK69V2Rc.F5HjnRRiH8hqtZgd0PCZTF7oZL2gsZa",
       "phone": "+213661987654",
       "role": "supplier",
       "roles": [
@@ -44,7 +44,7 @@
       "id": "usr_supplier_batna",
       "name": "إبراهيم بوخالفة (مصنع الأوراس للأثاث)",
       "email": "supplier.batna@khashaba.dz",
-      "passwordHash": "$2b$10$DTxl1HbImBRV5NUwoaLjneWXsRMIniu1TwKywv8c9Mkou.bA2n.L2",
+      "passwordHash": "$2b$10$CA1lvG4C2l3LKeK69V2Rc.F5HjnRRiH8hqtZgd0PCZTF7oZL2gsZa",
       "phone": "+213770456123",
       "role": "supplier",
       "roles": [
@@ -65,7 +65,7 @@
       "id": "usr_manufacturer_biskra",
       "name": "وحدة النخيل والخشب للمعالجة والكبس",
       "email": "factory@khashaba.dz",
-      "passwordHash": "$2b$10$DTxl1HbImBRV5NUwoaLjneWXsRMIniu1TwKywv8c9Mkou.bA2n.L2",
+      "passwordHash": "$2b$10$CA1lvG4C2l3LKeK69V2Rc.F5HjnRRiH8hqtZgd0PCZTF7oZL2gsZa",
       "phone": "+213555888999",
       "role": "manufacturer",
       "roles": [
@@ -87,7 +87,7 @@
       "id": "usr_transporter_biskra",
       "name": "كمال مراكشي (لوجستيك الصحراء الخضراء)",
       "email": "transporter@khashaba.dz",
-      "passwordHash": "$2b$10$DTxl1HbImBRV5NUwoaLjneWXsRMIniu1TwKywv8c9Mkou.bA2n.L2",
+      "passwordHash": "$2b$10$CA1lvG4C2l3LKeK69V2Rc.F5HjnRRiH8hqtZgd0PCZTF7oZL2gsZa",
       "phone": "+213661112233",
       "role": "transporter",
       "roles": [
@@ -106,7 +106,7 @@
       "id": "usr_qc_inspector",
       "name": "د. نادية قادري (مخبر الجودة والبيئة)",
       "email": "qc@khashaba.dz",
-      "passwordHash": "$2b$10$DTxl1HbImBRV5NUwoaLjneWXsRMIniu1TwKywv8c9Mkou.bA2n.L2",
+      "passwordHash": "$2b$10$CA1lvG4C2l3LKeK69V2Rc.F5HjnRRiH8hqtZgd0PCZTF7oZL2gsZa",
       "phone": "+213560778899",
       "role": "qc",
       "roles": [
@@ -124,7 +124,7 @@
       "id": "usr_client_b2b",
       "name": "مؤسسة الساحل للبناء والترقية العقارية",
       "email": "client.b2b@khashaba.dz",
-      "passwordHash": "$2b$10$DTxl1HbImBRV5NUwoaLjneWXsRMIniu1TwKywv8c9Mkou.bA2n.L2",
+      "passwordHash": "$2b$10$CA1lvG4C2l3LKeK69V2Rc.F5HjnRRiH8hqtZgd0PCZTF7oZL2gsZa",
       "phone": "+21321445566",
       "role": "business_customer",
       "roles": [
@@ -144,7 +144,7 @@
       "id": "usr_client_individual",
       "name": "ياسين بوزيدي",
       "email": "client@khashaba.dz",
-      "passwordHash": "$2b$10$DTxl1HbImBRV5NUwoaLjneWXsRMIniu1TwKywv8c9Mkou.bA2n.L2",
+      "passwordHash": "$2b$10$CA1lvG4C2l3LKeK69V2Rc.F5HjnRRiH8hqtZgd0PCZTF7oZL2gsZa",
       "phone": "+213778990011",
       "role": "customer",
       "roles": [

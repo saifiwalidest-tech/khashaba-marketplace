@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Layers, Shield, Home, ArrowLeft, Truck, Award, Trees,
   CheckCircle2, ChevronRight, BarChart3, Factory, FileCheck,
   MapPin, ShieldCheck, Volume2, MessageSquare
 } from 'lucide-react';
-import InteractiveMap from '../components/InteractiveMap';
 import KhashabaLogo from '../components/KhashabaLogo';
 import { useLang } from '../context/LangContext';
 import { useAuth } from '../context/AuthContext';
@@ -17,7 +16,6 @@ import { BlurFade } from '../components/magicui/BlurFade';
 import { AnimatedShinyText } from '../components/magicui/AnimatedShinyText';
 import { DotPattern } from '../components/magicui/DotPattern';
 import { AnimatedCircularProgressBar } from '../components/magicui/AnimatedCircularProgressBar';
-import { AnimatedBeam } from '../components/magicui/AnimatedBeam';
 
 export default function HomePage({ setActiveTab, onOpenAudio }) {
   const { lang, t, tr, isRtl } = useLang();
@@ -33,31 +31,11 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
     recoveryRatePercent: 0
   });
 
-  const [supplyChain, setSupplyChain] = useState([]);
-  const [featuredProducts, setFeaturedProducts] = useState([]);
-
-  const beamContainerRef = useRef(null);
-  const nodeRefs = [useRef(null), useRef(null), useRef(null), useRef(null), useRef(null), useRef(null), useRef(null)];
-
   useEffect(() => {
     fetch('/api/impact/metrics')
       .then(res => res.json())
       .then(data => {
         if (data.success && data.metrics) setMetrics(data.metrics);
-      })
-      .catch(console.error);
-
-    fetch('/api/products')
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) setFeaturedProducts(data.products.slice(0, 6));
-      })
-      .catch(console.error);
-
-    fetch('/api/ai/supply-chain')
-      .then(res => res.json())
-      .then(data => {
-        if (data.success && data.stages) setSupplyChain(data.stages);
       })
       .catch(console.error);
   }, []);
@@ -74,18 +52,6 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
       ),
       icon: Layers,
       color: 'bg-[#BA824A]/10 text-[#BA824A]'
-    },
-    {
-      id: 'products',
-      title: t('navProducts'),
-      desc: tr(
-        'ألواح الخشب المركب EcoBoard، العوازل الطبيعية والأثاث المصنع وفق معايير الجودة.',
-        'Panneaux composites EcoBoard, isolants naturels et mobilier certifiés en laboratoire.',
-        'EcoBoard composite panels, natural insulation, and lab-certified sustainable furniture.',
-        'ⵉⴼⴻⵍⴼⵓⵍⴻⵏ EcoBoard ⴷ ⵢⵉⴼⴰⵔⵉⵙⴻⵏ ⵉⵎⴻⵣⴳⵉⵢⴻⵏ ⵢⴻⵜⵜⵓⵙⴻⵏⵜⵎⴻⵏ.'
-      ),
-      icon: Factory,
-      color: 'bg-[#4C956C]/10 text-[#4C956C]'
     },
     {
       id: 'configurator',
@@ -214,7 +180,7 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
               <BlurFade delay={0.28}>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
                   <ShimmerButton
-                    onClick={() => setActiveTab('products')}
+                    onClick={() => setActiveTab('waste')}
                     background="#BA824A"
                     shimmerColor="#FFFFFF"
                     className="text-[#173F35] font-black text-sm shadow-lg hover:-translate-y-0.5 flex items-center gap-2 min-h-[44px]"
@@ -342,7 +308,7 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             <div className="space-y-1">
               <div className="text-2xl sm:text-3xl font-black text-[#173F35] dark:text-[#4C956C] font-mono">
                 <NumberTicker value={metrics.totalWasteListedKg} /> <span className="text-xs font-cairo">كغ</span>
@@ -364,13 +330,6 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
                 <NumberTicker value={metrics.activeSuppliersCount} />
               </div>
               <p className="text-xs font-bold text-gray-600 dark:text-gray-300">{t('statsSuppliers')}</p>
-            </div>
-
-            <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-black text-gray-800 dark:text-gray-100 font-mono">
-                <NumberTicker value={metrics.catalogProductsCount} />
-              </div>
-              <p className="text-xs font-bold text-gray-600 dark:text-gray-300">{t('navProducts')}</p>
             </div>
           </div>
         </div>
@@ -442,162 +401,6 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
               </BlurFade>
             );
           })}
-        </div>
-      </section>
-
-      {/* 4. COMPLETE 7-STAGE WOOD SUPPLY CHAIN (FROM TREE TO FINAL PRODUCT) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          ref={beamContainerRef}
-          className="relative bg-gradient-to-r from-[#173F35] to-[#252D2A] text-white rounded-3xl p-8 sm:p-10 shadow-xl overflow-hidden space-y-8"
-        >
-          <DotPattern className="opacity-20" />
-
-          <div className="relative z-10 text-center max-w-3xl mx-auto space-y-2">
-            <span className="text-xs font-bold text-[#BA824A] uppercase tracking-wider">
-              {tr('سلسلة توريد الخشب الكاملة', 'Chaîne complète du bois', 'Full Wood Supply Chain', 'ⴰⵣⵔⴰⵔ ⵏ ⵓⵙⴰⵖⵓⵔ')}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black">
-              {tr('من الشجرة إلى المنتوج النهائي — ربط كل المتدخلين', 'De l\'arbre au produit final — tous les acteurs connectés', 'From Tree to Final Product — Connecting Every Actor', 'ⵙⴻⴳ ⵓⴷⴷⴰⴳ ⴰⵔ ⵓⴼⴰⵔⵉⵙ ⴰⵏⴻⴳⴳⴰⵔⵓ')}
-            </h2>
-            <p className="text-xs sm:text-sm text-white/75">
-              {tr(
-                'مسار دائري يربط الفلاح والمنشرة والنجار والناقل والمصنع والمخبر والمقاول لبيع وشراء الأخشاب ومخلفاتها',
-                'Un circuit reliant forestiers, scieries, menuiseries, transporteurs, usines, laboratoires et acheteurs.',
-                'A circular loop linking foresters, sawmills, carpenters, transporters, factories, labs, and builders.',
-                'ⴰⴱⵔⵉⴷ ⴰⵎⴻⵖⵔⵓⴷ ⵉ ⵢⴻⵙⵙⴰⵡⴰⴹⴻⵏ ⵉⵎⴻⴽⵔⴰⵣⴻⵏ, ⵜⵉⵏⴻⵎⵙⴰⵍ, ⵉⵎⴻⵙⵏⵉⵢⴻⵏ ⴷ ⵢⵉⵎⴻⵙⵖⴰⵢⴻⵏ.'
-              )}
-            </p>
-          </div>
-
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 text-center">
-            {supplyChain.map((st, idx) => (
-              <div
-                key={st.code}
-                ref={nodeRefs[idx]}
-                className="p-3.5 rounded-2xl bg-[#173F35]/90 border border-white/15 space-y-2 backdrop-blur-xs flex flex-col justify-between"
-              >
-                <div className="space-y-1.5">
-                  <div className="w-8 h-8 rounded-full bg-[#BA824A]/25 text-[#BA824A] flex items-center justify-center mx-auto font-black font-mono text-xs">
-                    {st.stage}
-                  </div>
-                  <h4 className="font-bold text-xs leading-snug">
-                    {lang === 'fr' ? st.fr : (lang === 'en' ? st.en : (lang === 'tzm' ? st.tzm : st.ar))}
-                  </h4>
-                </div>
-                <div className="text-[10px] text-white/65 pt-2 border-t border-white/10">
-                  {st.outputs[0]}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              onClick={() => setActiveTab('waste')}
-              className="px-5 py-2.5 bg-[#BA824A] hover:bg-[#D8A472] text-[#173F35] rounded-xl font-black text-xs flex items-center gap-2 cursor-pointer"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>{tr('تواصل مع موردي الأخشاب والمخلفات الآن', 'Contacter les fournisseurs de bois', 'Connect with Wood Suppliers Now', 'ⵎⵙⴰⵡⴰⴹ ⴷ ⵢⵉⵎⵙⵉⵡⴹⴻⵏ ⵏ ⵓⵙⴰⵖⵓⵔ')}</span>
-            </button>
-          </div>
-
-          <div className="hidden lg:block">
-            {supplyChain.length >= 7 && nodeRefs.slice(0, 6).map((refItem, idx) => (
-              <AnimatedBeam
-                key={idx}
-                containerRef={beamContainerRef}
-                fromRef={refItem}
-                toRef={nodeRefs[idx + 1]}
-                duration={3.2}
-                delay={idx * 0.45}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. INTERACTIVE ECOSYSTEM MAP */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#173F35] dark:text-[#F5F1E8]">
-              {tr('خريطة المنظومة وشبكة التثمين في الجزائر', 'Carte de l\'écosystème en Algérie', 'Algeria Circular Ecosystem Map', 'ⵜⴰⴽⴰⵕⴹⴰ ⵏ ⵓⵏⴰⴳⵔⴰⵡ ⴷⴻⴳ ⵍⴻⵣⵣⴰⵢⴻⵔ')}
-            </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              {tr('مواقع المعالجة في بسكرة وموردو المخلفات ونقاط التوزيع اللوجستي', 'Sites de traitement à Biskra, fournisseurs et hubs logistiques', 'Processing units in Biskra, verified suppliers & logistics hubs', 'ⵉⵎⴻⴹⵇⴰⵏ ⵏ ⵓⵙⵎⵓⴽⴻⵏ ⴷⴻⴳ ⴱⴻⵙⴽⵔⴰ')}
-            </p>
-          </div>
-          <button
-            onClick={() => setActiveTab('logistics')}
-            className="px-4 py-2 bg-[#173F35] dark:bg-[#4C956C] text-white rounded-lg text-xs font-bold cursor-pointer"
-          >
-            {tr('طلب جمع مخلفات ميداني', 'Demander une collecte', 'Request Pickup', 'ⵙⵓⵜⴻⵔ ⴰⵙⵎⵓⵏ')}
-          </button>
-        </div>
-
-        <InteractiveMap />
-      </section>
-
-      {/* 6. FEATURED SUSTAINABLE PRODUCTS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#173F35] dark:text-[#F5F1E8]">
-              {tr('منتجات من الخشب المعاد تثمينه', 'Produits en bois valorisé', 'Reclaimed Wood Products', 'ⵉⴼⴰⵔⵉⵙⴻⵏ ⵏ ⵓⵙⴰⵖⵓⵔ ⵉⵎⴻⵣⴳⵉ')}
-            </h2>
-          </div>
-          <button
-            onClick={() => setActiveTab('products')}
-            className="text-xs font-bold text-[#BA824A] hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>{tr('عرض كل المنتجات', 'Voir tout', 'View all', 'ⵥⴻⵔ ⴰⴽⴽ')}</span>
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredProducts.map((p, idx) => (
-            <BlurFade key={p.id} delay={0.08 * idx}>
-              <MagicCard className="shadow-md h-full">
-                <div className="flex flex-col justify-between h-full">
-                  <div>
-                    <div className="p-5 space-y-3">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-[#4C956C] bg-green-50 dark:bg-green-950/30 px-2 py-0.5 rounded-full">
-                          {p.categoryName}
-                        </span>
-                        <span className="font-bold text-[#BA824A]">
-                          {p.recycledWoodPercent}%
-                        </span>
-                      </div>
-                      <h3 className="font-bold text-sm text-gray-900 dark:text-white line-clamp-2">
-                        {p.title}
-                      </h3>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">
-                        {p.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-5 pt-3 border-t border-gray-100 dark:border-gray-800 mt-2 flex items-center justify-between">
-                    <div>
-                      <div className="text-[10px] text-gray-400">{t('currency')}</div>
-                      <div className="text-base font-black text-[#173F35] dark:text-[#4C956C]">
-                        {p.priceDzd.toLocaleString()} {t('currency')}
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => setActiveTab('products')}
-                      className="px-4 py-2 bg-[#173F35] hover:bg-[#4C956C] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
-                    >
-                      {t('viewDetails')}
-                    </button>
-                  </div>
-                </div>
-              </MagicCard>
-            </BlurFade>
-          ))}
         </div>
       </section>
 
