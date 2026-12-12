@@ -359,12 +359,10 @@ export default function WasteMarketplacePage({ setActiveTab }) {
               }`}
             >
               <div>
-                {/* Photo & Badge */}
-                <div className="relative h-48 bg-gray-100 dark:bg-gray-800 overflow-hidden">
-                  <img src={item.photos[0]} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-                  
-                  <div className="absolute top-3 right-3 flex flex-col gap-1 items-end">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#173F35]/85 text-white backdrop-blur-xs">
+                {/* Badges & Location Header */}
+                <div className="px-5 pt-4 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1 items-center">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#173F35] text-white">
                       {item.categoryName}
                     </span>
                     {item.isQuarantineTreated && (
@@ -384,7 +382,7 @@ export default function WasteMarketplacePage({ setActiveTab }) {
                     )}
                   </div>
 
-                  <div className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1">
+                  <div className="bg-gray-100 dark:bg-[#1f2824] text-gray-700 dark:text-gray-300 text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1">
                     <MapPin className="w-3 h-3 text-[#BA824A]" />
                     <span>{item.wilaya}</span>
                   </div>

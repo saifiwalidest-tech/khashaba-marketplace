@@ -119,7 +119,7 @@ router.post('/', authenticate, (req, res) => {
     availableDate: new Date().toISOString().split('T')[0],
     status: 'available',
     pickupTerms: pickupTerms || 'الاستلام في مقر المورد أو الشحن عبر أسطول خشبة',
-    photos: photos && photos.length ? photos : ['https://images.unsplash.com/photo-1546484475-7f7bd55792da?w=600'],
+    photos: photos && photos.length ? photos : [],
     coordinates: coordinates || { lat: 34.8504, lng: 5.7281 }
   });
 

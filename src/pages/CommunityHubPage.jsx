@@ -259,7 +259,6 @@ export default function CommunityHubPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {articles.map((art) => (
             <div key={art.id} className="bg-white dark:bg-[#252D2A] rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-xs space-y-3">
-              <img src={art.image} alt={art.title} className="w-full h-48 object-cover" />
               <div className="p-6 space-y-3">
                 <div className="flex items-center justify-between text-gray-400 text-[11px]">
                   <span className="font-bold text-[#BA824A]">{art.category}</span>

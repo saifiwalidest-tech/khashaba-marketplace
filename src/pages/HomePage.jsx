@@ -266,13 +266,8 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
             {/* Hero Visual Card */}
             <div className="lg:col-span-5 relative">
               <BlurFade delay={0.2} direction="left">
-                <div className="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden shadow-2xl border border-[#BA824A]/40 bg-[#252D2A]">
-                  <img
-                    src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800"
-                    alt="Khashaba Sustainable Wood Transformation"
-                    className="w-full h-80 sm:h-96 object-cover opacity-90 hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6">
+                <div className="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden shadow-2xl border border-[#BA824A]/40 bg-gradient-to-br from-[#173F35] via-[#1d4c40] to-[#252D2A] min-h-[260px] flex flex-col justify-end p-6">
+                  <div className="flex flex-col justify-end">
                     <div className="flex items-center gap-2 text-[#BA824A] text-xs font-bold uppercase tracking-wider mb-1 font-inter">
                       <Trees className="w-4 h-4" /> Circular Wood Value Chain
                     </div>
@@ -567,7 +562,6 @@ export default function HomePage({ setActiveTab, onOpenAudio }) {
               <MagicCard className="shadow-md h-full">
                 <div className="flex flex-col justify-between h-full">
                   <div>
-                    <img src={p.images[0]} alt={p.title} loading="lazy" decoding="async" className="w-full h-48 object-cover" />
                     <div className="p-5 space-y-3">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-[#4C956C] bg-green-50 dark:bg-green-950/30 px-2 py-0.5 rounded-full">

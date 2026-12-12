@@ -29,7 +29,6 @@ export async function runSeed() {
         address: 'المنطقة الصناعية، بسكرة',
         isVerifiedPro: true,
         ecoPoints: 5000,
-        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150'
       },
       {
         id: 'usr_supplier_biskra',
@@ -205,10 +204,7 @@ export async function runSeed() {
         availableDate: '2026-11-20',
         status: 'available', // available, reserved, collected
         pickupTerms: 'الاستلام في مقر الورشة أو النقل عبر المنصة',
-        photos: [
-          'https://images.unsplash.com/photo-1546484475-7f7bd55792da?w=600',
-          'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600'
-        ],
+        photos: [],
         coordinates: { lat: 34.8504, lng: 5.7281 }
       },
       {
@@ -234,9 +230,7 @@ export async function runSeed() {
         availableDate: '2026-11-22',
         status: 'available',
         pickupTerms: 'تحميل مباشر على شاحنات 3.5 طن',
-        photos: [
-          'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600'
-        ],
+        photos: [],
         coordinates: { lat: 34.7500, lng: 5.9000 }
       },
       {
@@ -262,9 +256,7 @@ export async function runSeed() {
         availableDate: '2026-11-24',
         status: 'available',
         pickupTerms: 'تتوفر رافعة شوكية لتسهيل الشحن السريع',
-        photos: [
-          'https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=600'
-        ],
+        photos: [],
         coordinates: { lat: 35.5559, lng: 6.1741 }
       },
       {
@@ -290,9 +282,7 @@ export async function runSeed() {
         availableDate: '2026-11-18',
         status: 'available',
         pickupTerms: 'خاص فقط بالشركات الحاصلة على رخصة معالجة بيئية طبقا للقانون 01-19',
-        photos: [
-          'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=600'
-        ],
+        photos: [],
         coordinates: { lat: 35.3667, lng: 5.9000 }
       },
       {
@@ -319,9 +309,7 @@ export async function runSeed() {
         availableDate: '2026-12-10',
         status: 'available',
         pickupTerms: 'نقل مجاني لجمعيات تنظيف المدينة ومصانع الرسكلة',
-        photos: [
-          'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600'
-        ],
+        photos: [],
         coordinates: { lat: 34.8480, lng: 5.7248 }
       },
       {
@@ -348,9 +336,7 @@ export async function runSeed() {
         availableDate: '2026-12-12',
         status: 'available',
         pickupTerms: 'تبرع مجاني لأي وحدة رسكلة أو تحويل لسماد للأشجار',
-        photos: [
-          'https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=600'
-        ],
+        photos: [],
         coordinates: { lat: 36.7222, lng: 3.1817 }
       },
       {
@@ -378,9 +364,7 @@ export async function runSeed() {
         availableDate: '2026-12-12',
         status: 'available',
         pickupTerms: 'متاح للرسكلة وإعادة التشكيل',
-        photos: [
-          'https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600'
-        ],
+        photos: [],
         coordinates: { lat: 35.5500, lng: 6.1700 }
       }
     ],
@@ -410,10 +394,7 @@ export async function runSeed() {
         isCertifiedLab: true,
         labTestReportUrl: '/reports/QC-LAB-2026-07-089.pdf',
         description: 'ألواح مركبة مصنعة محلياً في بسكرة من تدوير نشارة الصنوبر وقصاصات الخشب النقي مع مواد رابطة نباتية مستدامة، مثالية لأعمال الديكور الداخلي، القواطع الجدارية، وتصنيع الأثاث المقاوم للتقلبات المناخية.',
-        images: [
-          'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=700',
-          'https://images.unsplash.com/photo-1544457070-4cd773b4d71e?w=700'
-        ],
+        images: [],
         rating: 4.9,
         reviewsCount: 38
       },
@@ -441,9 +422,7 @@ export async function runSeed() {
         isCertifiedLab: true,
         labTestReportUrl: '/reports/QC-ACOUSTIC-2026-112.pdf',
         description: 'ألواح عزل مسامية مصنعة من ألياف الخشب المسترجع ونوى النخيل المطحون، توفر عزلاً حرارياً فائقاً يخفف استهلاك مكيفات الهواء في المناطق الصحراوية والجافة بنسبة تصل إلى 34%.',
-        images: [
-          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700'
-        ],
+        images: [],
         rating: 4.8,
         reviewsCount: 22
       },
@@ -471,10 +450,7 @@ export async function runSeed() {
         isCertifiedLab: true,
         labTestReportUrl: '/reports/CNERIB-PREFAB-2026-04.pdf',
         description: 'وحدة تجارية أو فلاحية متكاملة مسبقة الصنع، سريعة الفك والتركيب خلال 4 ساعات، عازلة للحرارة، مزودة بنوافذ ألمنيوم مزدوجة وتجهيزات كهربائية داخلية متوافقة مع الطاقة الشمسية.',
-        images: [
-          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700',
-          'https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=700'
-        ],
+        images: [],
         rating: 5.0,
         reviewsCount: 15
       },
@@ -502,9 +478,7 @@ export async function runSeed() {
         isCertifiedLab: true,
         labTestReportUrl: '/reports/QC-FURN-2026-03.pdf',
         description: 'مقاعد صلبة ومريحة للمتنزهات والمنازل والمقاهي العصرية مصنوعة بالكامل من أخشاب الطبالي الأوروبية المفككة والمصقولة والمطلية بزيوت بيئية طبيعية مقاومة للرطوبة والشمس.',
-        images: [
-          'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700'
-        ],
+        images: [],
         rating: 4.7,
         reviewsCount: 19
       },
@@ -532,9 +506,7 @@ export async function runSeed() {
         isCertifiedLab: true,
         labTestReportUrl: '/reports/QC-TOYS-2026-01.pdf',
         description: 'ألعاب بلاستيكية تعليمية ملونة مصنوعة من رسكلة قارورات البلاستيك المجمعة في حملات تنظيف المدينة، مصممة لتنمية ذكاء الأطفال وتحويل القمامة إلى فرحة.',
-        images: [
-          'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=700'
-        ],
+        images: [],
         rating: 4.9,
         reviewsCount: 41
       },
@@ -562,9 +534,7 @@ export async function runSeed() {
         isCertifiedLab: true,
         labTestReportUrl: '/reports/QC-TOYS-2026-02.pdf',
         description: 'لعبة شاحنة جمع القمامة والرسكلة للأطفال مصنعة من البلاستيك المسترجع، تعلم الأطفال ثقافة تنظيف المدينة وفرز النفايات منذ الصغر.',
-        images: [
-          'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=700'
-        ],
+        images: [],
         rating: 4.8,
         reviewsCount: 27
       },
@@ -592,9 +562,7 @@ export async function runSeed() {
         isCertifiedLab: true,
         labTestReportUrl: '/reports/QC-AGRI-2026-05.pdf',
         description: 'مجموعة متكاملة لمبادرات زراعة الأشجار في الأحياء والمدارس والحدائق، تضم 10 شتلات مقاومة للجفاف مع أحواض من الخشب المسترجع وسماد عضوي.',
-        images: [
-          'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=700'
-        ],
+        images: [],
         rating: 5.0,
         reviewsCount: 34
       },
@@ -623,9 +591,7 @@ export async function runSeed() {
         isContradiction: true,
         contradictionNote: 'نبيعك خشباً محروقاً للشواء ونُلزم أنفسنا بغرس 5 أشجار مقابله!',
         description: 'منتج يجسد التناقض الجميل: بينما تستهلك الخشب كفحم للشواء، يذهب 60% من السعر مباشرة لحملة زراعة الأشجار وتنظيف الغابات.',
-        images: [
-          'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700'
-        ],
+        images: [],
         rating: 4.6,
         reviewsCount: 12
       },
@@ -654,9 +620,7 @@ export async function runSeed() {
         isContradiction: true,
         contradictionNote: 'غلاف ورقي يتحلل في أسبوعين يحيط بدمية بلاستيكية تبقى 400 سنة!',
         description: 'قطعة توعوية ساخرة تكشف متناقضات الأسواق الحديثة: ترويج "أخضر" لمنتجات بلاستيكية تقليدية، مع توجيه العائد لرسكلة القمامة البلاستيكية.',
-        images: [
-          'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=700'
-        ],
+        images: [],
         rating: 4.4,
         reviewsCount: 9
       },
@@ -685,9 +649,7 @@ export async function runSeed() {
         isContradiction: true,
         contradictionNote: 'وجبة دجاج مشوي داخل منصة متخصصة في اللوجستيك العكسي للخشب!',
         description: 'متناقضة غذائية طريفة: دجاج مشوي بالبطاطا والبصل والفلفل يُعرض جنباً إلى جنب مع ألواح الخشب وألعاب البلاستيك.',
-        images: [
-          '/images/contradictions/grilled-chicken.jpg'
-        ],
+        images: [],
         rating: 4.9,
         reviewsCount: 52
       },
@@ -716,9 +678,7 @@ export async function runSeed() {
         isContradiction: true,
         contradictionNote: 'خيمة بلاستيكية صناعية للاستمتاع بغابات الأشجار الطبيعية!',
         description: 'معدات تخييم مصنعة من ألياف بترولية مخصصة لعشاق الطبيعة والغابات، تجسد مفارقة الهروب إلى الطبيعة بمواد صناعية.',
-        images: [
-          '/images/contradictions/camping-tent.jpg'
-        ],
+        images: [],
         rating: 4.7,
         reviewsCount: 18
       },
@@ -747,9 +707,7 @@ export async function runSeed() {
         isContradiction: true,
         contradictionNote: 'نبيع حاويات بلاستيكية جديدة لكي نجمع فيها القمامة البلاستيكية القديمة!',
         description: 'حاويات فرز القمامة الانتقائي لتنظيف المدينة ورسكلة الورق والزجاج والبلاستيك والمعادن.',
-        images: [
-          '/images/contradictions/recycling-bins.jpg'
-        ],
+        images: [],
         rating: 4.8,
         reviewsCount: 31
       },
@@ -778,9 +736,7 @@ export async function runSeed() {
         isContradiction: true,
         contradictionNote: 'إعلان حكومي رسمي للتكوين المهني معروض كسلعة مجانية في سوق التجارة!',
         description: 'إعلان الدخول التكويني والتسجيلات المفتوحة في مجالات الصناعة الرقمية والطاقات المتجددة ضمن خانة المتناقضات.',
-        images: [
-          '/images/contradictions/vocational-training.jpg'
-        ],
+        images: [],
         rating: 5.0,
         reviewsCount: 14
       },
@@ -809,9 +765,7 @@ export async function runSeed() {
         isContradiction: true,
         contradictionNote: 'حملات انتخابية وخطابات سياسية تُباع في متجر لإعادة تدوير الخشب والبلاستيك!',
         description: 'باقة رمزية ساخرة للحملات الانتخابية والمنصات الجماهيرية، تبرز التناقض بين الوعود البيئية في الخطابات والواقع التجاري.',
-        images: [
-          '/images/contradictions/election-campaigns.png'
-        ],
+        images: [],
         rating: 4.2,
         reviewsCount: 7
       }
@@ -847,7 +801,7 @@ export async function runSeed() {
         assignedVehicle: 'شاحنة إيسوزو 4.5 طن (ترقيم: 07-124-118)',
         estimatedCostDzd: 12500,
         qrCodeVerification: 'QR-COL-001-VERIFIED',
-        beforePhoto: 'https://images.unsplash.com/photo-1546484475-7f7bd55792da?w=600',
+        beforePhoto: null,
         afterPhoto: null,
         rejectionReason: null,
         notes: 'النشارة معبأة في أكياس نايلون كبيرة وجاهزة للشحن الفوري'
@@ -871,8 +825,8 @@ export async function runSeed() {
         assignedVehicle: 'شاحنة مرسيدس أكت Generic 10 طن',
         estimatedCostDzd: 28000,
         qrCodeVerification: 'QR-COL-002-DONE',
-        beforePhoto: 'https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=600',
-        afterPhoto: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600',
+        beforePhoto: null,
+        afterPhoto: null,
         notes: 'تم الوزن بالقبّان المعتمد لميناء باتنة الجاف وإصدار وصل الوزن'
       },
       {
@@ -894,7 +848,7 @@ export async function runSeed() {
         assignedVehicle: 'شاحنة فرز ونقل حضري 5 طن',
         estimatedCostDzd: 0,
         qrCodeVerification: 'QR-COL-003-CLEANUP',
-        beforePhoto: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600',
+        beforePhoto: null,
         afterPhoto: null,
         rejectionReason: null,
         notes: 'قمامة بلاستيكية مجمعة من حملة تنظيف المدينة لتحويلها إلى ألعاب بلاستيكية معاد تدويرها'
@@ -1187,7 +1141,6 @@ export async function runSeed() {
         publishedDate: '2026-11-10',
         author: 'فريق أبحاث خشبة',
         summary: 'تسليط الضوء على تجربة الورشات في ولاية بسكرة، وأثر اللوجستيك العكسي في خفض كلفة المواد الأولية والحد من حرق المخلفات في الواحات.',
-        image: 'https://images.unsplash.com/photo-1546484475-7f7bd55792da?w=800'
       },
       {
         id: 'art_02',
@@ -1198,7 +1151,6 @@ export async function runSeed() {
         publishedDate: '2026-11-18',
         author: 'المستشار البيئي د. قادري',
         summary: 'كيف تفرق بين المخلفات النظيفة الصالحة لإعادة الكبس وبين النفايات المعالجة كيميائياً التي تتطلب مسارات عزل خاصة.',
-        image: 'https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=800'
       },
       {
         id: 'art_03',
@@ -1209,7 +1161,6 @@ export async function runSeed() {
         publishedDate: '2026-12-08',
         author: 'فريق المبادرات الحضرية',
         summary: 'كيف تساهم حملات جمع القمامة وفرزها في الأحياء في إنتاج ألعاب بلاستيكية آمنة للأطفال وتقليل التلوث الحضري.',
-        image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800'
       },
       {
         id: 'art_04',
@@ -1220,7 +1171,6 @@ export async function runSeed() {
         publishedDate: '2026-12-12',
         author: 'مرصد البيئة والمجتمع',
         summary: 'قراءة نقدية في مفارقات السوق: بيع ألعاب بلاستيكية بأغلفة خضراء، وحملات تشجير بجانب التوسع العمراني الإسمنتي.',
-        image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800'
       }
     ],
 

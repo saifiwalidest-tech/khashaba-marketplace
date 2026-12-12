@@ -111,7 +111,7 @@ router.post('/', authenticate, authorizeRoles('manufacturer', 'vendor', 'super_a
     isCertifiedLab: isLabVerified,
     labTestReportUrl: labTestReportUrl || null,
     description: description || '',
-    images: images && images.length ? images : ['https://images.unsplash.com/photo-1513694203232-719a280e022f?w=700'],
+    images: images && images.length ? images : [],
     rating: 5.0,
     reviewsCount: 1
   });

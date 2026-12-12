@@ -138,25 +138,24 @@ export default function ProductsMarketplacePage({ setActiveTab }) {
               className="bg-white dark:bg-[#252D2A] rounded-2xl border border-gray-200/80 dark:border-gray-800 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between"
             >
               <div>
-                {/* Image */}
-                <div className="relative h-52 bg-gray-100 dark:bg-gray-800 overflow-hidden cursor-pointer" onClick={() => setDetailProduct(p)}>
-                  <img src={p.images[0]} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-                  
-                  <div className="absolute top-3 right-3 bg-[#4C956C] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">
-                    {p.recycledWoodPercent}% مواد مسترجعة
+                {/* Badges Header */}
+                <div className="px-5 pt-4 flex flex-wrap items-center justify-between gap-2 cursor-pointer" onClick={() => setDetailProduct(p)}>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="bg-[#4C956C] text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                      {p.recycledWoodPercent}% مواد مسترجعة
+                    </span>
+                    {p.isContradiction && (
+                      <span className="bg-purple-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                        ⚡ متناقضة
+                      </span>
+                    )}
                   </div>
 
-                  {p.isContradiction && (
-                    <div className="absolute top-3 left-3 bg-purple-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">
-                      ⚡ متناقضة
-                    </div>
-                  )}
-
                   {p.isCertifiedLab && (
-                    <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1">
+                    <span className="bg-gray-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
                       <span>تقرير فحص مخبري IANOR</span>
-                    </div>
+                    </span>
                   )}
                 </div>
 
@@ -239,8 +238,7 @@ export default function ProductsMarketplacePage({ setActiveTab }) {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-              <img src={detailProduct.images[0]} alt={detailProduct.title} className="w-full h-56 object-cover rounded-2xl" />
+            <div className="space-y-4">
               
               <div className="space-y-3">
                 <h2 className="text-base font-black text-gray-900 dark:text-white leading-tight">

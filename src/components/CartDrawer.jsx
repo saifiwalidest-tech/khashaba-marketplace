@@ -132,9 +132,6 @@ export default function CartDrawer({ setActiveTab }) {
                 <div className="space-y-3">
                   {cartItems.map((item) => (
                     <div key={item.productId} className="flex gap-3 p-3 bg-gray-50 dark:bg-[#252D2A] rounded-xl border border-gray-200 dark:border-gray-700">
-                      {item.image && (
-                        <img src={item.image} alt={item.title} className="w-16 h-16 object-cover rounded-lg shrink-0" />
-                      )}
                       <div className="flex-1 min-w-0">
                         <h4 className="text-xs font-bold line-clamp-1">{item.title}</h4>
                         <p className="text-xs text-[#BA824A] font-bold mt-1">
