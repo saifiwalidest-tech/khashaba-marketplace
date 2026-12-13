@@ -23,8 +23,6 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
   const navLinks = [
     { id: 'home', label: t('navHome') },
-    { id: 'waste', label: t('navWaste') },
-    { id: 'configurator', label: t('navConfigurator') },
     { id: 'logistics', label: t('navLogistics') },
     { id: 'production', label: t('navProduction') },
     { id: 'tracking', label: t('navTracking') },

@@ -121,12 +121,6 @@ export default function CartDrawer({ setActiveTab }) {
                 <div className="text-center py-16 space-y-4">
                   <ShoppingBag className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto" />
                   <p className="text-sm text-gray-500">سلة المشتريات فارغة حالياً</p>
-                  <button
-                    onClick={() => { setIsCartOpen(false); setActiveTab('products'); }}
-                    className="px-4 py-2 bg-[#173F35] text-white dark:bg-[#4C956C] rounded-lg text-xs font-bold"
-                  >
-                    تصفح سوق المنتجات المستدامة
-                  </button>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -310,7 +304,7 @@ export default function CartDrawer({ setActiveTab }) {
                   onClick={() => {
                     setIsCartOpen(false);
                     setCheckoutStep('cart');
-                    setActiveTab('products');
+                    setActiveTab('home');
                   }}
                   className="w-full py-2 border border-gray-300 dark:border-gray-700 rounded-xl font-bold"
                 >

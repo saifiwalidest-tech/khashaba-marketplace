@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Layers, Shield, Home, ArrowLeft, Truck, Award, Trees,
+  Shield, ArrowLeft, Truck, Award, Trees,
   CheckCircle2, ChevronRight, BarChart3, Factory, FileCheck,
   MapPin, ShieldCheck, MessageSquare
 } from 'lucide-react';
@@ -9,7 +9,6 @@ import { useLang } from '../context/LangContext';
 import { useAuth } from '../context/AuthContext';
 import { NumberTicker } from '../components/magicui/NumberTicker';
 import { BorderBeam } from '../components/magicui/BorderBeam';
-import { ShimmerButton } from '../components/magicui/ShimmerButton';
 import { MagicCard } from '../components/magicui/MagicCard';
 import { Marquee } from '../components/magicui/Marquee';
 import { BlurFade } from '../components/magicui/BlurFade';
@@ -41,30 +40,6 @@ export default function HomePage({ setActiveTab }) {
   }, []);
 
   const services = [
-    {
-      id: 'waste',
-      title: t('navWaste'),
-      desc: tr(
-        'بورصة رقمية لعرض وشراء الأخشاب والنشارة والطبالي مع التواصل المباشر بين البائع والمشتري.',
-        'Bourse numérique pour acheter et vendre bois, sciure et palettes avec mise en relation directe.',
-        'Digital exchange to buy and sell wood, sawdust, and pallets with direct supplier messaging.',
-        'ⴰⴳⴷⵓⵣ ⴰⵎⴹⴰⵏ ⵉ ⵜⵎⴻⵙⵖⵉⵡⵜ ⴷ ⵓⵣⴻⵏⵣⵉ ⵏ ⵓⵙⴰⵖⵓⵔ ⵙ ⵓⵎⵙⴰⵡⴰⴹ ⵓⵙⵔⵉⴷ.'
-      ),
-      icon: Layers,
-      color: 'bg-[#BA824A]/10 text-[#BA824A]'
-    },
-    {
-      id: 'configurator',
-      title: t('navConfigurator'),
-      desc: tr(
-        'أداة تفاعلية لتصميم الأكشاك والكبائن المسبقة الصنع وحساب الأسعار لحظياً بالدينار.',
-        'Configurateur 3D pour concevoir kiosques et cabines avec tarif instantané en DZD.',
-        'Interactive 3D designer for kiosks and cabins with real-time Algerian DZD pricing.',
-        'ⴰⵙⴻⵖⵡⴻⵏ 3D ⵉ ⵓⵙⵏⵓⵍⴼⵓ ⵏ ⵢⵉⵅⵅⴰⵎⴻⵏ ⵙ ⵙⵙⵓⵎⴰ ⵙ DZD.'
-      ),
-      icon: Home,
-      color: 'bg-[#173F35]/10 text-[#173F35] dark:text-[#4C956C]'
-    },
     {
       id: 'logistics',
       title: t('navLogistics'),
@@ -174,35 +149,6 @@ export default function HomePage({ setActiveTab }) {
                 <p className="text-sm sm:text-base text-[#F5F1E8]/85 leading-relaxed font-tajawal max-w-2xl mx-auto lg:mx-0">
                   {t('heroSubtitle')}
                 </p>
-              </BlurFade>
-
-              {/* Action Buttons + 3-Minute Audio Guide Button */}
-              <BlurFade delay={0.28}>
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                  <ShimmerButton
-                    onClick={() => setActiveTab('waste')}
-                    background="#BA824A"
-                    shimmerColor="#FFFFFF"
-                    className="text-[#173F35] font-black text-sm shadow-lg hover:-translate-y-0.5 flex items-center gap-2 min-h-[44px]"
-                  >
-                    <span>{t('heroBrowseMarket')}</span>
-                    <ArrowLeft className="w-4 h-4" />
-                  </ShimmerButton>
-
-                  <button
-                    onClick={() => setActiveTab('waste')}
-                    className="px-5 py-3 min-h-[44px] bg-[#4C956C] hover:bg-[#68B087] text-white font-bold text-sm rounded-xl transition-all shadow-md hover:-translate-y-0.5 cursor-pointer"
-                  >
-                    {t('heroOfferWaste')}
-                  </button>
-
-                  <button
-                    onClick={() => setActiveTab('configurator')}
-                    className="px-5 py-3 min-h-[44px] bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-xl border border-white/20 transition-all cursor-pointer"
-                  >
-                    {t('heroCustomUnit')}
-                  </button>
-                </div>
               </BlurFade>
 
               <BlurFade delay={0.35}>

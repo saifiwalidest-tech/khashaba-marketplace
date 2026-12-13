@@ -278,14 +278,7 @@ export default function DashboardRouter({ setActiveTab }) {
             <h3 className="text-sm font-black text-[#173F35] dark:text-[#F5F1E8]">
               إدارة عروض المخلفات والجمع لورشة النجارة
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button
-                onClick={() => setActiveTab('waste')}
-                className="p-4 rounded-2xl bg-[#BA824A]/10 border border-[#BA824A]/30 text-right space-y-1 hover:bg-[#BA824A]/20 transition-colors"
-              >
-                <div className="font-bold text-xs text-[#BA824A]">نشر كمية مخلفات جديدة</div>
-                <div className="text-[11px] text-gray-500">نشارة، قصاصات، طبالي خشبية</div>
-              </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 onClick={() => setActiveTab('logistics')}
                 className="p-4 rounded-2xl bg-[#4C956C]/10 border border-[#4C956C]/30 text-right space-y-1 hover:bg-[#4C956C]/20 transition-colors"
@@ -318,12 +311,6 @@ export default function DashboardRouter({ setActiveTab }) {
                 className="px-4 py-2.5 bg-[#173F35] hover:bg-[#4C956C] text-white rounded-xl font-bold text-xs"
               >
                 متابعة سلسلة المراحل العشر وأوامر التشغيل
-              </button>
-              <button
-                onClick={() => setActiveTab('products')}
-                className="px-4 py-2.5 bg-[#BA824A] text-white rounded-xl font-bold text-xs"
-              >
-                كتالوج المنتجات الجاهزة للبيع
               </button>
             </div>
           </div>
