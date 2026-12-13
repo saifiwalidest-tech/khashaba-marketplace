@@ -237,13 +237,6 @@ export default function HomePage({ setActiveTab }) {
                 )}
               </p>
             </div>
-            <button
-              onClick={() => setActiveTab('impact')}
-              className="text-xs font-bold text-[#BA824A] hover:underline flex items-center gap-1 cursor-pointer"
-            >
-              <span>{t('navImpact')}</span>
-              <ArrowLeft className="w-4 h-4" />
-            </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">

@@ -6,8 +6,6 @@ import { CartProvider } from './context/CartContext';
 import { ToastProvider } from './context/ToastContext';
 
 import Navbar from './components/Navbar';
-import CartDrawer from './components/CartDrawer';
-import AIModal from './components/AIModal';
 import { ScrollProgress } from './components/magicui/ScrollProgress';
 
 // Code-split pages for fast initial load & Core Web Vitals (UI/UX Pro Max Performance)
@@ -34,7 +32,6 @@ function PageLoader() {
 
 function MainApp() {
   const [activeTab, setActiveTab] = useState('home');
-  const [isAiOpen, setIsAiOpen] = useState(false);
 
   const renderContent = () => {
     switch (activeTab) {
@@ -85,9 +82,6 @@ function MainApp() {
           </Suspense>
         </main>
       </div>
-
-      <CartDrawer setActiveTab={setActiveTab} />
-      <AIModal isOpen={isAiOpen} setIsOpen={setIsAiOpen} setActiveTab={setActiveTab} />
     </div>
   );
 }
