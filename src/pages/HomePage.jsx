@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Shield, ArrowLeft, Truck, Award, Trees,
-  CheckCircle2, ChevronRight, BarChart3, Factory, FileCheck,
+  CheckCircle2, BarChart3, Factory, FileCheck,
   MapPin, ShieldCheck, MessageSquare
 } from 'lucide-react';
 import KhashabaLogo from '../components/KhashabaLogo';
@@ -328,10 +328,6 @@ export default function HomePage({ setActiveTab }) {
                       <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                         {srv.desc}
                       </p>
-                    </div>
-                    <div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-xs font-bold text-[#BA824A]">
-                      <span>{tr('استكشف الخدمة', 'Explorer', 'Explore', 'ⵙⴻⴼⵇⴻⴷ')}</span>
-                      <ChevronRight className="w-4 h-4" />
                     </div>
                   </div>
                 </MagicCard>
