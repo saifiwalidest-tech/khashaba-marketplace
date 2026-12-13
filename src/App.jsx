@@ -65,8 +65,17 @@ function MainApp() {
     }
   };
 
+  const blockInteraction = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
   return (
-    <div className="min-h-screen flex flex-col justify-between transition-colors">
+    <div
+      onClickCapture={blockInteraction}
+      onSubmitCapture={blockInteraction}
+      className="min-h-screen flex flex-col justify-between transition-colors"
+    >
       <ScrollProgress />
       <div>
         <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />

@@ -212,46 +212,6 @@ export default function Navbar({ activeTab, setActiveTab }) {
           </div>
         </div>
       </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#F5F1E8] dark:bg-[#173F35] border-t border-[#BA824A]/20 px-4 pt-2 pb-6 space-y-1 shadow-lg">
-          <div className="grid grid-cols-2 gap-1.5 mb-3">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleSelectTab(link.id)}
-                className={`text-right px-3 py-2.5 rounded-lg text-xs font-bold ${
-                  activeTab === link.id
-                    ? 'bg-[#BA824A] text-white'
-                    : 'text-gray-800 dark:text-gray-100 hover:bg-black/5 dark:hover:bg-white/5'
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="pt-2 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center text-xs">
-            <span className="text-[#BA824A] font-bold">القطب التجريبي: بسكرة</span>
-            {isAuthenticated ? (
-              <button
-                onClick={() => handleSelectTab('dashboard')}
-                className="font-bold text-[#4C956C] dark:text-[#68B087]"
-              >
-                لوحة التحكم ({user?.role})
-              </button>
-            ) : (
-              <button
-                onClick={() => handleSelectTab('auth')}
-                className="font-bold text-[#173F35] dark:text-[#F5F1E8]"
-              >
-                تسجيل الدخول / فتح حساب
-              </button>
-            )}
-          </div>
-        </div>
-      )}
     </header>
   );
 }
