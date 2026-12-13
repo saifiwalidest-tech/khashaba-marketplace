@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Shield, ArrowLeft, Truck, Award, Trees,
-  CheckCircle2, ChevronRight, BarChart3, Factory, FileCheck,
-  MapPin, ShieldCheck, MessageSquare
+  Trees, CheckCircle2, MapPin, ShieldCheck
 } from 'lucide-react';
 import KhashabaLogo from '../components/KhashabaLogo';
 import { useLang } from '../context/LangContext';
 import { useAuth } from '../context/AuthContext';
 import { NumberTicker } from '../components/magicui/NumberTicker';
 import { BorderBeam } from '../components/magicui/BorderBeam';
-import { MagicCard } from '../components/magicui/MagicCard';
 import { Marquee } from '../components/magicui/Marquee';
 import { BlurFade } from '../components/magicui/BlurFade';
 import { AnimatedShinyText } from '../components/magicui/AnimatedShinyText';
@@ -38,69 +35,6 @@ export default function HomePage({ setActiveTab }) {
       })
       .catch(console.error);
   }, []);
-
-  const services = [
-    {
-      id: 'logistics',
-      title: t('navLogistics'),
-      desc: tr(
-        'جدولة رحلات الجمع الميداني، تحسين مسارات الشاحنات، والتوثيق بالأوزان ورمز QR.',
-        'Planification de la collecte, optimisation des tournées et preuve de pesée par QR.',
-        'Field pickup scheduling, route optimization, and QR-verified weight slips.',
-        'ⴰⵙⵎⵓⵏ ⵏ ⵜⵓⵔⵙⵉⵏ, ⴰⵙⵓⴷⴻⵙ ⵏ ⵢⵉⴱⴻⵔⴷⴰⵏ ⴷ ⵓⵙⴻⵏⵜⴻⵎ ⵙ QR.'
-      ),
-      icon: Truck,
-      color: 'bg-amber-500/10 text-amber-600'
-    },
-    {
-      id: 'production',
-      title: t('navProduction'),
-      desc: tr(
-        'تتبع المراحل العشر من استلام الخشب إلى الكبس والتبريد والفحوصات المخبرية.',
-        'Suivi des 10 étapes industrielles, du broyage et pressage aux tests de laboratoire.',
-        '10-stage manufacturing traceability from milling and pressing to lab testing.',
-        'ⴰⴹⴼⴰⵔ ⵏ ⵎⵔⴰⵡ ⵏ ⵜⴰⵍⵍⵉⵢⵉⵏ ⵏ ⵓⵙⵏⵓⵍⴼⵓ ⴷ ⵜⵖⴰⵔⴰ.'
-      ),
-      icon: BarChart3,
-      color: 'bg-emerald-500/10 text-emerald-600'
-    },
-    {
-      id: 'impact',
-      title: t('navImpact'),
-      desc: tr(
-        'إصدار شهادات المساهمة البيئية برقم تسلسلي ورمز QR لحساب مكافئ CO2 المتجنب.',
-        'Certificats numériques d\'impact écologique avec QR code et bilan CO2 vérifié.',
-        'Digital ecological contribution certificates with QR verification and avoided CO2.',
-        'ⵜⵉⵙⴻⵍⴽⵉⵎⵉⵏ ⵜⴰⵡⴻⵏⵏⴰⴹⴰⵏⵉⵏ ⵙ QR Code.'
-      ),
-      icon: Award,
-      color: 'bg-[#BA824A]/10 text-[#BA824A]'
-    },
-    {
-      id: 'rfq',
-      title: t('navRfq'),
-      desc: tr(
-        'منظومة الصفقات الخاصة بالمؤسسات والمقاولين لطلب كميات كبيرة ومقارنة العروض.',
-        'Appels d\'offres B2B et demandes de devis pour les entreprises du bâtiment.',
-        'B2B Request for Quotations for contractors to compare bids on bulk orders.',
-        'ⵉⵎⵀⴰⵡⴰⴹⴻⵏ B2B ⵉ ⵜⵕⵎⵉⵙⵉⵏ ⵏ ⵜⵓⵚⴽⴰ.'
-      ),
-      icon: FileCheck,
-      color: 'bg-blue-500/10 text-blue-600'
-    },
-    {
-      id: 'community',
-      title: t('navCommunity'),
-      desc: tr(
-        'شبكة تواصل مباشرة بين جميع متدخلي سلسلة التوريد وروابط الهيئات الرسمية الجزائرية.',
-        'Réseau direct entre acteurs de la filière bois et annuaire des institutions algériennes.',
-        'Direct network linking all wood supply-chain actors plus official Algerian resources.',
-        'ⴰⵥⴻⵟⵟⴰ ⵏ ⵓⵎⵙⴰⵡⴰⴹ ⵓⵙⵔⵉⴷ ⴳⴰⵔ ⵢⵉⵎⴻⴷⵔⴰⵡⴻⵏ ⵏ ⵓⵙⴰⵖⵓⵔ.'
-      ),
-      icon: Shield,
-      color: 'bg-purple-500/10 text-purple-600'
-    }
-  ];
 
   const ecosystemPillars = [
     { code: 'AND', label: tr('الوكالة الوطنية للنفايات', 'Agence Nationale des Déchets', 'National Waste Agency', 'AND') },
@@ -288,56 +222,6 @@ export default function HomePage({ setActiveTab }) {
               </div>
             ))}
           </Marquee>
-        </div>
-      </section>
-
-      {/* 3. CORE PLATFORM SERVICES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-        <BlurFade>
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#173F35] dark:text-[#F5F1E8]">
-              {tr('خدمات المنظومة المتكاملة', 'Services de la plateforme', 'Integrated Platform Services', 'ⵉⵎⴻⵥⵍⴰ ⵏ ⵜⵖⴻⵔⵖⴻⵔⵜ')}
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-              {tr(
-                'كل متدخل في قطاع الخشب يمكنه أن يفيد ويستفيد عبر ربط العرض بالطلب والتصنيع المستدام',
-                'Chaque acteur de la filière bois peut contribuer et bénéficier grâce à la mise en relation directe.',
-                'Every wood-sector actor can contribute and benefit through direct supply-demand linkage.',
-                'ⵢⴰⵍ ⴰⵎⴻⴷⵔⴰⵡ ⴷⴻⴳ ⵓⵙⴰⵖⵓⵔ ⵢⴻⵣⵎⴻⵔ ⴰⴷ ⵢⴻⴼⴽ ⵢⴻⵔⵏⴰ ⴰⴷ ⵢⴻⵙⴼⴰⵢⴷⵉ.'
-              )}
-            </p>
-          </div>
-        </BlurFade>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((srv, idx) => {
-            const Icon = srv.icon;
-            return (
-              <BlurFade key={srv.id} delay={0.04 * idx}>
-                <MagicCard
-                  className="p-6 cursor-default pointer-events-none h-full"
-                >
-                  <div className="flex flex-col justify-between h-full">
-                    <div>
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${srv.color}`}>
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <h3 className="font-bold text-base text-gray-900 dark:text-white mb-2">
-                        {srv.title}
-                      </h3>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                        {srv.desc}
-                      </p>
-                    </div>
-                    <div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-xs font-bold text-[#BA824A]">
-                      <span>{tr('استكشف الخدمة', 'Explorer', 'Explore', 'ⵙⴻⴼⵇⴻⴷ')}</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </MagicCard>
-              </BlurFade>
-            );
-          })}
         </div>
       </section>
 
