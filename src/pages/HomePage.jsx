@@ -315,15 +315,14 @@ export default function HomePage({ setActiveTab }) {
             return (
               <BlurFade key={srv.id} delay={0.04 * idx}>
                 <MagicCard
-                  onClick={() => setActiveTab(srv.id)}
-                  className="p-6 cursor-pointer h-full"
+                  className="p-6 cursor-default pointer-events-none h-full"
                 >
                   <div className="flex flex-col justify-between h-full">
                     <div>
                       <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${srv.color}`}>
                         <Icon className="w-6 h-6" />
                       </div>
-                      <h3 className="font-bold text-base text-gray-900 dark:text-white mb-2 group-hover:text-[#4C956C] transition-colors">
+                      <h3 className="font-bold text-base text-gray-900 dark:text-white mb-2">
                         {srv.title}
                       </h3>
                       <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -332,7 +331,7 @@ export default function HomePage({ setActiveTab }) {
                     </div>
                     <div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-xs font-bold text-[#BA824A]">
                       <span>{tr('استكشف الخدمة', 'Explorer', 'Explore', 'ⵙⴻⴼⵇⴻⴷ')}</span>
-                      <ChevronRight className={`w-4 h-4 transition-transform group-hover:${isRtl ? '-translate-x-1' : 'translate-x-1'}`} />
+                      <ChevronRight className="w-4 h-4" />
                     </div>
                   </div>
                 </MagicCard>
